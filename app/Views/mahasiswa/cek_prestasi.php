@@ -38,7 +38,6 @@ $sertifikatCount = is_array($sertifikatCountValue)
                 <p class="pm-eyebrow">Data Mahasiswa</p>
                 <h2 id="profil-heading" class="pm-card__title">Profil Saya</h2>
             </div>
-            <span class="pm-badge pm-badge--blue"><?= esc($user['role']) ?></span>
         </div>
 
         <form class="pm-form-grid pm-form-grid--2" aria-label="Data profil mahasiswa">
