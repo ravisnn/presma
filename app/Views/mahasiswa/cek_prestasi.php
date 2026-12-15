@@ -28,7 +28,7 @@ $sertifikatCount = is_array($sertifikatCountValue)
 <body>
 <?php include(APPPATH . 'Views/layouts/sidebar_mahasiswa.php'); ?>
 
-<div class="pm-app">
+<div class="pm-app pm-app--cek-prestasi">
     <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
 
     <!-- Profile card -->
@@ -115,9 +115,6 @@ $sertifikatCount = is_array($sertifikatCountValue)
             </div>
         <?php else: ?>
             <div class="pm-table-wrap">
-                <div class="pm-table__scroll-hint">
-                    <i class="fas fa-arrows-left-right" aria-hidden="true"></i> Geser untuk melihat kolom lainnya
-                </div>
                 <table class="pm-table">
                     <caption class="pm-sr-only">Daftar prestasi mahasiswa</caption>
                     <thead>

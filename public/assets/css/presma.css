@@ -37,6 +37,7 @@
     --pm-space-2: .5rem;
     --pm-space-3: .75rem;
     --pm-space-4: 1rem;
+    --pm-space-5: 1.25rem;
     --pm-space-6: 1.5rem;
     --pm-space-8: 2rem;
     --pm-space-10: 2.5rem;
@@ -441,7 +442,7 @@ img {
 
 @media (max-width: 639px) {
     .pm-card-actions {
-        margin: var(--pm-space-5) var(--pm-space-4) var(--pm-space-5);
+        margin: var(--pm-space-5) var(--pm-space-6) var(--pm-space-5);
         padding: 0;
     }
 
@@ -459,7 +460,7 @@ img {
 
 .pm-card-pagination {
     margin: var(--pm-space-6) var(--pm-space-6) var(--pm-space-6);
-    padding: var(--pm-space-5);
+    padding: var(--pm-space-5) 0;
     background: #F8FAFC;
     border-radius: var(--pm-radius-sm);
 }
@@ -470,7 +471,8 @@ img {
 
 @media (max-width: 639px) {
     .pm-card > .pm-search--compact {
-        margin: var(--pm-space-5) var(--pm-space-4) var(--pm-space-5);
+        width: calc(100% - 3rem);
+        margin: var(--pm-space-5) var(--pm-space-6) var(--pm-space-5);
         padding: 0;
         align-items: stretch;
         flex-direction: column;
@@ -2814,14 +2816,19 @@ body.pm-landing .pm-footer__list a {
 }
 
 @media (max-width: 639px) {
+    .pm-app--cek-prestasi > .pm-card {
+        margin-inline: .5rem;
+    }
+
     .pm-app .pm-card-actions .pm-btn--profile-action,
     .pm-app .pm-card-actions .pm-btn--certificate-download {
-        width: 100%;
+        width: auto;
         min-width: 0;
     }
 
     .pm-app .pm-search--compact .pm-btn--search-submit {
-        width: 100%;
+        width: auto;
+        align-self: flex-start;
     }
 }
 
