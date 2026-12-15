@@ -1,12 +1,19 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Auth;
 
+use App\Controllers\BaseController;
 use App\Models\UsersModel;
-use CodeIgniter\Controller;
 
-class ForgotPasswordController extends Controller
+class ForgotPasswordController extends BaseController
 {
+    protected UsersModel $userModel;
+
+    public function __construct()
+    {
+        $this->userModel = new UsersModel();
+    }
+
     public function index()
     {
         return view('auth/forgot_password');
@@ -20,8 +27,7 @@ class ForgotPasswordController extends Controller
             return redirect()->back()->withInput()->with('error', 'Masukkan alamat email yang valid.');
         }
 
-        $usersModel = new UsersModel();
-        $user = $usersModel->where('email', $email)->first();
+        $user = $this->userModel->where('email', $email)->first();
 
         if (!$user) {
             return redirect()->back()->withInput()->with('error', 'Email tidak terdaftar.');
@@ -35,7 +41,7 @@ class ForgotPasswordController extends Controller
         $resetToken = bin2hex(random_bytes(32));
         $resetUrl = site_url("reset_password/{$resetToken}");
 
-        if (!$usersModel->update($user['id'], ['reset_token' => $resetToken])) {
+        if (!$this->userModel->update($user['id'], ['reset_token' => $resetToken])) {
             return redirect()->back()->withInput()->with('error', 'Gagal membuat tautan reset password.');
         }
 
@@ -58,7 +64,7 @@ class ForgotPasswordController extends Controller
             log_message('error', 'Terjadi kesalahan saat mengirim email reset password melalui Gmail SMTP.');
         }
 
-        if (!$usersModel->update($user['id'], ['reset_token' => null])) {
+        if (!$this->userModel->update($user['id'], ['reset_token' => null])) {
             log_message('critical', 'Gagal menghapus token reset password setelah email gagal dikirim.');
         }
 
@@ -68,8 +74,7 @@ class ForgotPasswordController extends Controller
     public function resetPassword($token)
     {
         // Cek apakah token valid
-        $usersModel = new UsersModel();
-        $user = $usersModel->where('reset_token', $token)->first();
+        $user = $this->userModel->where('reset_token', $token)->first();
 
         if (!$user) {
             return redirect()->to('/login')->with('error', 'Invalid or expired reset token.');
@@ -87,14 +92,13 @@ class ForgotPasswordController extends Controller
             return redirect()->back()->withInput()->with('error', 'Password baru minimal 8 karakter.');
         }
 
-        $usersModel = new UsersModel();
-        $user = $usersModel->where('reset_token', $token)->first();
+        $user = $this->userModel->where('reset_token', $token)->first();
 
         if (!$user) {
             return redirect()->to('/login')->with('error', 'Tautan reset tidak valid atau sudah kedaluwarsa.');
         }
 
-        $usersModel->update($user['id'], [
+        $this->userModel->update($user['id'], [
             'password' => password_hash($newPassword, PASSWORD_DEFAULT),
             'reset_token' => null,
         ]);
