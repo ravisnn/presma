@@ -3,6 +3,7 @@
 namespace App\Controllers\Mahasiswa;
 
 use App\Controllers\BaseController;
+use App\Models\UsersModel;
 
 class ReportController extends BaseController
 {
