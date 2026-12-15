@@ -8,13 +8,13 @@ $activeNav = 'kontak';
     <?php include(APPPATH . 'Views/layouts/navbar.php'); ?>
 
     <main class="contact-main">
-        <header class="contact-heading">
+        <header class="contact-heading pm-reveal">
             <h1>Hubungi kami</h1>
             <span>Informasi dan bantuan terkait portal prestasi mahasiswa.</span>
         </header>
 
         <section class="contact-layout" aria-label="Informasi kontak UBSI">
-            <div class="contact-address">
+            <div class="contact-address pm-reveal" style="--pm-delay:100ms">
                 <span class="contact-label">Alamat kampus</span>
                 <h2>Kampus Kwitang</h2>
                 <address>
@@ -27,7 +27,7 @@ $activeNav = 'kontak';
                 </a>
             </div>
 
-            <div class="contact-details">
+            <div class="contact-details pm-reveal" style="--pm-delay:200ms">
                 <a class="contact-row" href="https://wa.me/628119940851" target="_blank" rel="noopener">
                     <i class="fab fa-whatsapp" aria-hidden="true"></i>
                     <span>
@@ -59,6 +59,24 @@ $activeNav = 'kontak';
     </main>
 
     <?php include(APPPATH . 'Views/layouts/footer.php'); ?>
+
+    <script>
+        (function () {
+            var reveals = document.querySelectorAll('.pm-reveal');
+            var observerType = window['IntersectionObserver'];
+            if (!observerType ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                reveals.forEach(function (el) { el.classList.add('is-visible'); });
+                return;
+            }
+            var io = new observerType(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(function (el) { io.observe(el); });
+        })();
+    </script>
 </body>
 
 </html>

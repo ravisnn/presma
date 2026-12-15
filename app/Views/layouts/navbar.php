@@ -50,10 +50,6 @@ $dashboardUrl = session()->get('role') === 'Admin'
     </div>
 
     <div class="pm-nav__drawer" id="pmNavDrawer">
-        <?php if ($isLoggedIn): ?>
-            <a href="<?= $dashboardUrl ?>">Dashboard</a>
-            <a href="<?= site_url('logout') ?>">Logout</a>
-        <?php endif; ?>
         <?php foreach ($navLinks as $key => $link): ?>
             <a href="<?= $link['url'] ?>" class="nav-link <?= $activeNav === $key ? 'active is-active' : '' ?>"
                 data-nav-key="<?= esc($key) ?>"
