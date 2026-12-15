@@ -1682,6 +1682,13 @@ body.pm-landing .pm-footer__list a {
     text-decoration: underline;
 }
 
+@media (max-width: 639px) {
+    .pm-auth__card > .pm-auth__foot--split > a:last-child {
+        margin-left: auto;
+        text-align: right;
+    }
+}
+
 .pm-alert {
     display: flex;
     gap: .6rem;
