@@ -37,9 +37,6 @@ $pager = $pager ?? null;
 
     <!-- Table Section -->
     <div class="pm-table-wrap">
-        <div class="pm-table__scroll-hint">
-            <i class="fas fa-arrows-left-right" aria-hidden="true"></i> Geser untuk melihat kolom lainnya
-        </div>
         <table class="pm-table">
             <caption class="pm-sr-only">Data prestasi mahasiswa</caption>
             <thead>
