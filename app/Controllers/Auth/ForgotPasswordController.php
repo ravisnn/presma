@@ -71,7 +71,7 @@ class ForgotPasswordController extends BaseController
         return redirect()->back()->withInput()->with('error', 'Tautan reset password gagal dikirim. Periksa konfigurasi Gmail SMTP.');
     }
 
-    public function resetPassword($token)
+    public function resetPassword(string $token)
     {
         // Cek apakah token valid
         $user = $this->userModel->where('reset_token', $token)->first();
