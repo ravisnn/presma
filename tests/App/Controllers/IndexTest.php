@@ -40,4 +40,47 @@ class IndexTest extends CIUnitTestCase
         // Pastikan session 'logged_in' sudah dihapus
         $this->assertFalse(session()->has('logged_in'));
     }
+
+    /** @test */
+    public function logged_in_user_can_open_index()
+    {
+        $this->withSession([
+            'logged_in' => true,
+            'role' => 'Admin',
+        ]);
+
+        $result = $this->get('/index');
+
+        $result->assertStatus(200);
+        $result->assertSee('Presma');
+    }
+
+    /** @test */
+    public function logged_in_user_cannot_open_login_page()
+    {
+        $this->withSession([
+            'logged_in' => true,
+            'role' => 'Mahasiswa',
+        ]);
+
+        $result = $this->get('/login');
+
+        $result->assertRedirectTo('/dashboard_mahasiswa');
+    }
+
+    /** @test */
+    public function logged_in_user_cannot_submit_login_action()
+    {
+        $this->withSession([
+            'logged_in' => true,
+            'role' => 'Admin',
+        ]);
+
+        $result = $this->post('/login_action', [
+            'user' => 'Admin',
+            'password' => 'anything',
+        ]);
+
+        $result->assertRedirectTo('/dashboard_admin');
+    }
 }

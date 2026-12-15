@@ -21,7 +21,12 @@
                 <ul class="pm-footer__list">
                     <li><a href="<?= site_url('index') ?>">Beranda</a></li>
                     <li><a href="<?= site_url('prestasi') ?>">Data Prestasi</a></li>
-                    <li><a href="<?= site_url('login') ?>">Masuk</a></li>
+                    <?php if (session()->get('logged_in') === true): ?>
+                        <li><a href="<?= session()->get('role') === 'Admin' ? site_url('dashboard_admin') : site_url('dashboard_mahasiswa') ?>">Dashboard</a></li>
+                        <li><a href="<?= site_url('logout') ?>">Keluar</a></li>
+                    <?php else: ?>
+                        <li><a href="<?= site_url('login') ?>">Masuk</a></li>
+                    <?php endif; ?>
                 </ul>
             </nav>
 

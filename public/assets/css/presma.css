@@ -774,6 +774,7 @@ img {
     font-weight: 600;
     color: var(--pm-muted);
     background: #fff;
+    border: 1px solid var(--pm-border);
     border-radius: var(--pm-radius-sm);
     transition: all .18s ease;
 }
@@ -787,6 +788,7 @@ img {
 .pm-pagination [aria-current="page"] {
     background: var(--pm-gradient);
     color: #fff;
+    border-color: var(--pm-blue);
     box-shadow: var(--pm-shadow-blue);
 }
 
@@ -2388,11 +2390,12 @@ body.pm-landing .pm-footer__list a {
 @media (max-width: 639px) {
     .pm-table-search {
         width: 100%;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr) 88px;
+        gap: .5rem;
     }
 
     .pm-table-search .pm-btn {
-        width: 100%;
+        width: 88px;
     }
 }
 

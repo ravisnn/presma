@@ -5,6 +5,10 @@ $navLinks = [
     'prestasi' => ['label' => 'Prestasi', 'url' => site_url('prestasi')],
     'kontak'   => ['label' => 'Kontak', 'url' => site_url('contact')],
 ];
+$isLoggedIn = session()->get('logged_in') === true;
+$dashboardUrl = session()->get('role') === 'Admin'
+    ? site_url('dashboard_admin')
+    : site_url('dashboard_mahasiswa');
 ?>
 <!-- Navbar -->
 <nav class="pm-nav" id="pmNav" data-default-active="<?= esc($activeNav) ?>">
@@ -29,9 +33,15 @@ $navLinks = [
         </div>
 
         <div class="pm-nav__actions">
-            <a href="<?php echo site_url('login') ?>" class="pm-btn pm-btn--primary pm-btn--sm">
-                <i class="fas fa-right-to-bracket" aria-hidden="true"></i> Login
-            </a>
+            <?php if ($isLoggedIn): ?>
+                <a href="<?= $dashboardUrl ?>" class="pm-btn pm-btn--primary pm-btn--sm">
+                    <i class="fas fa-gauge-high" aria-hidden="true"></i> Dashboard
+                </a>
+            <?php else: ?>
+                <a href="<?= site_url('login') ?>" class="pm-btn pm-btn--primary pm-btn--sm">
+                    <i class="fas fa-right-to-bracket" aria-hidden="true"></i> Login
+                </a>
+            <?php endif; ?>
             <button type="button" class="pm-nav__toggle" id="pmNavToggle"
                 aria-expanded="false" aria-controls="pmNavDrawer" aria-label="Buka menu navigasi">
                 <i class="fas fa-bars" aria-hidden="true"></i>
@@ -40,6 +50,10 @@ $navLinks = [
     </div>
 
     <div class="pm-nav__drawer" id="pmNavDrawer">
+        <?php if ($isLoggedIn): ?>
+            <a href="<?= $dashboardUrl ?>">Dashboard</a>
+            <a href="<?= site_url('logout') ?>">Logout</a>
+        <?php endif; ?>
         <?php foreach ($navLinks as $key => $link): ?>
             <a href="<?= $link['url'] ?>" class="nav-link <?= $activeNav === $key ? 'active is-active' : '' ?>"
                 data-nav-key="<?= esc($key) ?>"

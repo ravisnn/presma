@@ -20,9 +20,15 @@ $activeNav = 'home'; ?>
                     <a href="<?= site_url('prestasi') ?>" class="pm-btn pm-btn--primary">
                         <i class="fas fa-trophy" aria-hidden="true"></i> Lihat Data Prestasi
                     </a>
-                    <a href="<?= site_url('login') ?>" class="pm-btn pm-btn--ghost-light">
-                        <i class="fas fa-right-to-bracket" aria-hidden="true"></i> Masuk Akun
-                    </a>
+                    <?php if (session()->get('logged_in') === true): ?>
+                        <a href="<?= session()->get('role') === 'Admin' ? site_url('dashboard_admin') : site_url('dashboard_mahasiswa') ?>" class="pm-btn pm-btn--ghost-light">
+                            <i class="fas fa-gauge-high" aria-hidden="true"></i> Buka Dashboard
+                        </a>
+                    <?php else: ?>
+                        <a href="<?= site_url('login') ?>" class="pm-btn pm-btn--ghost-light">
+                            <i class="fas fa-right-to-bracket" aria-hidden="true"></i> Masuk Akun
+                        </a>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -169,9 +175,15 @@ $activeNav = 'home'; ?>
             <div class="pm-cta pm-reveal">
                 <h2 class="pm-title-lg">Siap mencatat prestasimu?</h2>
                 <p>Masuk ke akunmu, unduh sertifikat, dan biarkan seluruh kampus melihat capaian terbaikmu.</p>
-                <a href="<?= site_url('login') ?>" class="pm-btn pm-btn--primary">
-                    <i class="fas fa-rocket" aria-hidden="true"></i> Mulai Sekarang
-                </a>
+                <?php if (session()->get('logged_in') === true): ?>
+                    <a href="<?= session()->get('role') === 'Admin' ? site_url('dashboard_admin') : site_url('dashboard_mahasiswa') ?>" class="pm-btn pm-btn--primary">
+                        <i class="fas fa-gauge-high" aria-hidden="true"></i> Buka Dashboard
+                    </a>
+                <?php else: ?>
+                    <a href="<?= site_url('login') ?>" class="pm-btn pm-btn--primary">
+                        <i class="fas fa-rocket" aria-hidden="true"></i> Mulai Sekarang
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
     </section>

@@ -7,11 +7,11 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->get('/', static fn () => redirect()->to('index'));
 $routes->get('/php', 'Public\HomeController::php');
-$routes->get('/index', 'Public\HomeController::index', ['filter' => 'alreadyLoggedIn']);
+$routes->get('/index', 'Public\HomeController::index');
 $routes->get('/prestasi', 'Public\HomeController::prestasi');
 $routes->get('/contact', 'Public\HomeController::contact');
 $routes->get('/login', 'Auth\LoginController::login', ['filter' => 'alreadyLoggedIn']);
-$routes->post('/login_action', 'Auth\LoginController::login_action');
+$routes->post('/login_action', 'Auth\LoginController::login_action', ['filter' => 'alreadyLoggedIn']);
 $routes->get('forgot_password', 'Auth\ForgotPasswordController::index');
 $routes->post('forgot_password/sendResetLink', 'Auth\ForgotPasswordController::sendResetLink');
 $routes->get('reset_password/(:any)', 'Auth\ForgotPasswordController::resetPassword/$1');
