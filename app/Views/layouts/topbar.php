@@ -15,7 +15,7 @@ $userRole = $user['role'] ?? '';
             <i class="fas fa-angles-left" aria-hidden="true"></i>
         </button>
         <div class="pm-topbar__page">
-            <h1 class="pm-topbar__title"><?= esc($pageTitle ?? 'Dashboard') ?></h1>
+            <h1 class="pm-topbar__title"><?= esc(preg_replace('/^Presma UBSI\s*[-–—]\s*/u', '', $pageTitle ?? 'Dashboard')) ?></h1>
             <?php if ($pageSub !== ''): ?>
                 <p class="pm-topbar__sub"><?= esc($pageSub) ?></p>
             <?php endif; ?>
