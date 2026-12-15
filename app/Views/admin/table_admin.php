@@ -12,7 +12,7 @@ $pager = $pager ?? null;
 <?php include(APPPATH . 'Views/layouts/head.php'); ?>
 
 <body>
-<?php include(APPPATH . 'Views/layouts/sidebar.php'); ?>
+<?php include(APPPATH . 'Views/layouts/sidebar_admin.php'); ?>
 
 <div class="pm-app">
     <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
