@@ -16,7 +16,7 @@
                     untuk mengatur ulang password akunmu.
                 </p>
             </div>
-            <div class="pm-auth__meta">&copy; <?= date('Y') ?> Presma UBSI — Bina Sarana Informatika</div>
+            <div class="pm-auth__meta">&copy; <?= date('Y') ?> Presma UBSI - Bina Sarana Informatika</div>
         </aside>
 
         <!-- Form side -->
