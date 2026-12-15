@@ -1,101 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php $pageTitle = 'Presma UBSI - ' . ($prestasi['judul'] ?? 'Artikel'); $activeNav = 'prestasi'; ?>
+<?php include('Template/head.php'); ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="<?php echo base_url(); ?>assets/Img/BSI.png" type="image/png">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="<?php echo base_url(); ?>assets/fontawesome-free-6.5.1-web/css/all.css">
-    <title>Presma UBSI</title>
-</head>
-<style>
-    html {
-        scroll-behavior: smooth;
-    }
+<body class="pm-page">
 
-    .blog {
-        margin-top: 100px;
-    }
+    <?php include('Template/navbar.php'); ?>
 
-    .blog-h3,
-    .blog-p,
-    .icon {
-        margin-left: 20px;
-    }
+    <main class="pm-container pm-blog-main">
+        <a href="<?= site_url('prestasi') ?>" class="pm-back">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali ke data prestasi
+        </a>
 
-    .blog-p {
-        text-align: justify;
-    }
-
-    .contact {
-        margin-left: 40px;
-    }
-
-    /* Media query untuk tampilan mobile */
-    @media screen and (max-width: 768px) {
-        .contact {
-            margin-top: 20px;
-            margin-left: 0;
-        }
-
-        .blog-h3,
-        .blog-p,
-        .icon {
-            margin-left: 0px;
-            margin-top: 20px;
-        }
-
-        .profile {
-            margin-top: 20px;
-        }
-
-        .blog-p {
-            text-align: justify;
-        }
-    }
-
-    /* Media query untuk tampilan mobile yang lebih kecil */
-    @media screen and (max-width: 480px) {
-        .contact {
-            margin-top: 20px;
-            margin-left: 0;
-        }
-    }
-</style>
-
-<body>
-
-    <!-- Navbar Section -->
-    <?php include ('Template/navbar.php'); ?>
-
-    <!-- Blog Section -->
-    <section class="blog max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-regular text-center text-gray-900 dark:text-white mb-10">Artikel</h2>
-        <div class="grid md:grid-cols-2 gap-10">
-            <div>
-                <img src="<?= base_url('/assets/Img/' . $prestasi['gambar']) ?>" alt="Blog Image"
-                    class="w-full h-auto rounded-lg shadow-md">
+        <article class="pm-blog-article pm-reveal">
+            <div class="pm-meta">
+                <span class="pm-badge pm-badge--navy"><?= esc($prestasi['kategori'] ?? '-') ?></span>
+                <span class="pm-badge pm-badge--blue"><?= esc($prestasi['tingkat'] ?? '-') ?></span>
+                <?php if (!empty($prestasi['tahun'])): ?>
+                    <span class="pm-badge pm-badge--slate">
+                        <i class="fas fa-calendar" aria-hidden="true"></i> <?= esc($prestasi['tahun']) ?>
+                    </span>
+                <?php endif; ?>
             </div>
-            <div class="blog-span">
-                <h3 class="blog-h3 text-2xl font-regular text-gray-900 dark:text-white mb-4"><?= $prestasi['judul'] ?>
-                </h3>
-                <div class="flex items-center mb-2">
-                    <i class="icon fas fa-user-circle fa-xl text-gray-600 dark:text-gray-400 text-lg"></i>
-                    <span class="profile ml-2 text-gray-900 dark:text-gray-800 text-xl"><?= $prestasi['nama'] ?></span>
+
+            <h1 class="pm-title-lg"><?= esc($prestasi['judul'] ?? 'Artikel Prestasi') ?></h1>
+
+            <div class="pm-blog-author">
+                <i class="fas fa-user-circle fa-lg" aria-hidden="true"></i>
+                <div class="pm-blog-author__body">
+                    <strong><?= esc($prestasi['nama'] ?? '-') ?></strong>
+                    <?php if (!empty($prestasi['prodi']) || !empty($prestasi['kampus'])): ?>
+                        <span>
+                            <?php if (!empty($prestasi['prodi'])): ?>
+                                <?= esc($prestasi['prodi']) ?>
+                            <?php endif; ?>
+                            <?php if (!empty($prestasi['kampus'])): ?>
+                                <span class="pm-blog-author__divider" aria-hidden="true"></span>
+                                <?= esc($prestasi['kampus']) ?>
+                            <?php endif; ?>
+                        </span>
+                    <?php endif; ?>
                 </div>
-                <p class="blog-p text-gray-900 dark:text-gray-300 mb-6">
-                    <?= $prestasi['isi'] ?>
-                </p>
             </div>
-        </div>
-    </section>
-    <!-- End Blog Section -->
 
-    <!-- Footer Section -->
-    <?php include ('Template/footer.php'); ?>
+            <?php if (!empty($prestasi['gambar'])): ?>
+                <img class="pm-blog-image" src="<?= base_url('/assets/Img/' . $prestasi['gambar']) ?>"
+                    alt="Dokumentasi prestasi <?= esc($prestasi['nama'] ?? '') ?>">
+            <?php endif; ?>
+
+            <?php if (!empty($prestasi['kegiatan']) || !empty($prestasi['prestasi'])): ?>
+                <section class="pm-blog-summary" aria-label="Ringkasan kompetisi dan prestasi">
+                    <?php if (!empty($prestasi['kegiatan'])): ?>
+                        <div class="pm-blog-summary__card">
+                            <span>Kompetisi</span>
+                            <strong><?= esc($prestasi['kegiatan']) ?></strong>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($prestasi['prestasi'])): ?>
+                        <div class="pm-blog-summary__card">
+                            <span>Prestasi</span>
+                            <strong><?= esc($prestasi['prestasi']) ?></strong>
+                            <?php if (!empty($prestasi['tingkat'])): ?>
+                                <small>Tingkat <?= esc($prestasi['tingkat']) ?></small>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                </section>
+            <?php endif; ?>
+
+            <div class="pm-prose">
+                <?= nl2br(esc($prestasi['isi'] ?? '')) ?>
+            </div>
+        </article>
+    </main>
+
+    <?php include('Template/footer.php'); ?>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script>
+        (function () {
+            document.querySelectorAll('.pm-reveal').forEach(function (el) {
+                el.classList.add('is-visible');
+            });
+        })();
+    </script>
 </body>
 
 </html>

@@ -1,175 +1,126 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+$pageTitle = 'Presma UBSI - Data Prestasi';
+$activeNav = 'prestasi';
+$keyword = isset($keyword) && is_string($keyword) ? $keyword : '';
+$prestasi = isset($prestasi) && is_array($prestasi) ? $prestasi : [];
+$currentPage = isset($currentPage) && is_numeric($currentPage) ? (int) $currentPage : 1;
+$perPage = isset($perPage) && is_numeric($perPage) ? (int) $perPage : 5;
+$pager = $pager ?? null;
+?>
+<?php include('Template/head.php'); ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="<?php echo base_url(); ?>assets/Img/BSI.png" type="image/png">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="<?php echo base_url(); ?>assets/fontawesome-free-6.5.1-web/css/all.css">
-    <title>Presma UBSI</title>
-</head>
+<body class="pm-page pm-page--prestasi">
 
-<style>
-    html {
-        scroll-behavior: smooth;
-    }
+    <?php include('Template/navbar.php'); ?>
 
-    section {
-        background-color: #FAFAFA;
-    }
+    <main class="pm-container">
+        <!-- Page head -->
+        <header class="pm-page-head pm-reveal">
+            <h1 class="pm-title-lg">Data Prestasi Mahasiswa</h1>
+            <p>Jelajahi capaian mahasiswa UBSI dari berbagai kategori, tingkat, dan tahun kegiatan.</p>
+        </header>
 
-    .table {
-        margin-top: 100px;
+        <!-- Search -->
+        <form method="get" action="<?= base_url('/prestasi') ?>" class="pm-search pm-reveal" role="search">
+            <label class="pm-sr-only" for="keyword">Cari prestasi</label>
+            <input class="pm-input" type="search" name="keyword" id="keyword"
+                value="<?= esc($keyword ?? '') ?>" placeholder="Cari nama, kegiatan, prodi, kategori...">
+            <button type="submit" class="pm-btn pm-btn--primary">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i> Cari
+            </button>
+            <?php if (!empty($keyword)): ?>
+                <a href="<?= base_url('/prestasi') ?>" class="pm-btn pm-btn--outline" aria-label="Reset pencarian">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </a>
+            <?php endif; ?>
+        </form>
 
-    }
-
-    .table h2 {
-        margin-top: 5px;
-    }
-
-    .table-container {
-    max-width: 1200px;
-    margin: 0 auto; 
-    padding: 1rem; 
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-    }
-    
-    .pagination-container {
-        margin-left: 35px;
-    }
-
-    .footer {
-        margin-top: 100px;
-    }
-
-    .contact {
-        margin-left: 40px;
-    }
-
-    form {
-        margin-left: 35px;
-    }
-
-    /* Media query untuk tampilan mobile */
-    @media screen and (max-width: 768px) {
-        .contact {
-            margin-top: 20px;
-            margin-left: 0;
-        }
-    }
-
-    /* Media query untuk tampilan mobile yang lebih kecil */
-    @media screen and (max-width: 480px) {
-        .contact {
-            margin-top: 20px;
-            margin-left: 0;
-        }
-    }
-</style>
-
-<body>
-
-    <!-- Navbar Section -->
-    <?php include ('Template/navbar.php'); ?>
-
-    <!-- Table Section -->
-    <div class="table"></div>
-    <h2 class="text-3xl font-regular text-center text-gray-900 dark:text-white mb-5">Data Prestasi Mahasiswa</h2>
-
-    <!-- Search Form -->
-    <form method="get" action="<?= base_url('/prestasi') ?>" class="mb-6 mt-8 text-left">
-        <div class="flex">
-            <input type="text" name="keyword" value="<?= esc($keyword) ?>"
-                class="border px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-300 flex-grow"
-                placeholder="Masukkan keyword...">
-            <button type="submit"
-                class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-r-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Cari</button>
-        </div>
-    </form>
-    <!-- End Search Form -->
-
-    <div class="table-container relative overflow-x-auto max-w-screen-xl mx-auto px-4 py-4">
-        <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
-            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
-                <tr>
-                    <th scope="col" class="px-6 py-3">No</th>
-                    <th scope="col" class="px-6 py-3">Nama</th>
-                    <th scope="col" class="px-6 py-3">Program Studi</th>
-                    <th scope="col" class="px-6 py-3">Kampus</th>
-                    <th scope="col" class="px-6 py-3">Prestasi</th>
-                    <th scope="col" class="px-6 py-3">Kegiatan</th>
-                    <th scope="col" class="px-6 py-3">Tahun</th>
-                    <th scope="col" class="px-6 py-3">Kategori</th>
-                    <th scope="col" class="px-6 py-3">Tingkat</th>
-                    <th scope="col" class="px-6 py-3">Aksi</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <?php $i = ($currentPage - 1) * $perPage + 1;
-                foreach ($prestasi as $row): ?>
-                    <tr class="table-row bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"><?= $i++ ?>
-                        </td>
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            <?= $row['nama'] ?>
-                        </td>
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            <?= $row['prodi'] ?>
-                        </td>
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            <?= $row['kampus'] ?>
-                        </td>
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            <?= $row['prestasi'] ?>
-                        </td>
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            <?= $row['kegiatan'] ?>
-                        </td>
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            <?= $row['tahun'] ?>
-                        </td>
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            <?= $row['kategori'] ?>
-                        </td>
-                        <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                            <?= $row['tingkat'] ?>
-                        </td>
-                        <td class="px-6 py-4">
-                            <a href="<?php echo base_url('/blog/' . $row['id']); ?>"><i
-                                    class="fas fa-arrow-right fa-xl"></i></a>
-                        </td>
+        <!-- Table -->
+        <div class="pm-table-wrap pm-reveal">
+            <table class="pm-table">
+                <caption class="pm-sr-only">Daftar data prestasi mahasiswa</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">No</th>
+                        <th scope="col">Nama</th>
+                        <th scope="col">Prodi</th>
+                        <th scope="col">Kampus</th>
+                        <th scope="col">Prestasi</th>
+                        <th scope="col">Kegiatan</th>
+                        <th scope="col">Tahun</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Tingkat</th>
+                        <th scope="col">Aksi</th>
                     </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
-    <!-- End Table Section -->
+                </thead>
+                <tbody>
+                    <?php
+                    $i = ($currentPage - 1) * $perPage + 1;
+                    $tingkatClass = function ($t) {
+                        $t = strtolower((string) $t);
+                        if (strpos($t, 'internasional') !== false) return 'pm-badge--green';
+                        if (strpos($t, 'nasional') !== false) return 'pm-badge--amber';
+                        return 'pm-badge--blue';
+                    };
+                    foreach ($prestasi as $row): ?>
+                        <tr>
+                            <td><?= $i++ ?></td>
+                            <td><strong><?= esc($row['nama']) ?></strong></td>
+                            <td><?= esc($row['prodi']) ?></td>
+                            <td><?= esc($row['kampus']) ?></td>
+                            <td><?= esc($row['prestasi']) ?></td>
+                            <td><?= esc($row['kegiatan']) ?></td>
+                            <td><?= esc($row['tahun']) ?></td>
+                            <td><span class="pm-badge pm-badge--navy"><?= esc($row['kategori']) ?></span></td>
+                            <td><span class="pm-badge <?= $tingkatClass($row['tingkat']) ?>"><?= esc($row['tingkat']) ?></span></td>
+                            <td>
+                                <a href="<?= base_url('/blog/' . $row['id']) ?>"
+                                    class="pm-btn pm-btn--outline pm-btn--sm" title="Lihat detail prestasi">
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    <span class="pm-sr-only">Detail <?= esc($row['nama']) ?></span>
+                                </a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
 
-    <!-- Pagination Links -->
-    <div class="pagination-container mt-4 text-left">
-        <?= $pager->links('prestasi', 'pagination') ?>
-    </div>
-    <!-- End Pagination Links -->
+            <?php if (count($prestasi) === 0): ?>
+                <div class="pm-table__empty">
+                    <i class="fas fa-inbox" style="font-size:2rem;display:block;margin-bottom:.75rem;color:#94A3B8" aria-hidden="true"></i>
+                    Tidak ada data prestasi yang cocok dengan pencarian Anda.
+                </div>
+            <?php endif; ?>
+        </div>
 
-    <!-- Footer Section -->
-    <?php include ('Template/footer.php'); ?>
+        <!-- Pagination -->
+        <div style="margin-top:1.5rem">
+            <?php if ($pager): ?>
+                <?= $pager->links('prestasi', 'pagination') ?>
+            <?php endif ?>
+        </div>
+    </main>
 
-    <!-- Contact JS -->
-    <script>
-        function smoothScroll(target) {
-            var targetElement = document.querySelector(target);
-            window.scrollTo({
-                top: targetElement.offsetTop,
-                behavior: 'smooth'
-            });
-        }
-    </script>
-    <!-- End Contact JS -->
+    <?php include('Template/footer.php'); ?>
 
-    <!-- Flowbite JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script>
+        (function () {
+            var reveals = document.querySelectorAll('.pm-reveal');
+            var observerType = window['IntersectionObserver'];
+            if (!observerType ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                reveals.forEach(function (el) { el.classList.add('is-visible'); });
+                return;
+            }
+            var io = new observerType(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(function (el) { io.observe(el); });
+        })();
+    </script>
 </body>
 
 </html>

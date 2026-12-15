@@ -28,6 +28,29 @@ to your `app` folder. The affected files can be copied or merged from
 Copy `env` to `.env` and tailor for your app, specifically the baseURL
 and any database settings.
 
+### Gmail SMTP for email features
+
+Password reset emails and student reports use Gmail SMTP (no SendGrid API key
+is needed). Reports are delivered to the configured Gmail SMTP account. Enable
+2-Step Verification on that account, create a Google App Password, then set
+these values in `.env`:
+
+```ini
+email.fromEmail = rangga.virgii@gmail.com
+email.fromName = "Presma UBSI"
+email.protocol = smtp
+email.SMTPHost = smtp.gmail.com
+email.SMTPUser = rangga.virgii@gmail.com
+email.SMTPPass = your-16-character-app-password
+email.SMTPPort = 587
+email.SMTPCrypto = tls
+email.mailType = html
+```
+
+Use the App Password, not your normal Google account password. Keep `.env`
+private and never commit the App Password. The Gmail account is the sender;
+reset links can be delivered to Gmail and other valid email inboxes.
+
 ## Important Change with index.php
 
 `index.php` is no longer in the root of the project! It has been moved inside the *public* folder,

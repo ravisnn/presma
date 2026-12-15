@@ -126,3 +126,12 @@ nb-configuration.xml
 /phpunit*.xml
 /.phpunit.*.cache
 
+
+# Session junk from savePath bug
+public/null/
+
+# PHPUnit cache
+.phpunit.cache/
+
+# Agent artifacts
+.unslop-anything/

@@ -5,10 +5,11 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
-$routes->get('/', 'Home::index');
+$routes->get('/', static fn () => redirect()->to('index'));
 $routes->get('/php', 'Index::php');
 $routes->get('/index', 'Index::index', ['filter' => 'alreadyLoggedIn']);
-$routes->get('/prestasi', 'Index::prestasi', ['filter' => 'alreadyLoggedIn']);
+$routes->get('/prestasi', 'Index::prestasi');
+$routes->get('/contact', 'Index::contact');
 $routes->get('/login', 'Index::login', ['filter' => 'alreadyLoggedIn']);
 $routes->post('/login_action', 'Index::login_action');
 $routes->get('forgot_password', 'ForgotPasswordController::index');

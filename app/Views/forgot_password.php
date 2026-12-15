@@ -1,35 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php $pageTitle = 'Presma UBSI - Lupa Password'; ?>
+<?php include('Template/head.php'); ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="<?php echo base_url(); ?>assets/Img/BSI.png" type="image/png">
-    <title>Forgot Password</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.16/dist/tailwind.min.css" rel="stylesheet">
-</head>
+<body>
+    <div class="pm-auth">
+        <!-- Brand panel -->
+        <aside class="pm-auth__panel">
+            <div class="pm-auth__brand">
+                <img src="<?= base_url('assets/Img/BSI.png') ?>" alt="Logo UBSI">
+                <span>Presma UBSI</span>
+            </div>
+            <div class="pm-auth__copy">
+                <h2>Pulihkan akses akun</h2>
+                <p>
+                    Masukkan email terdaftar. Kami akan mengirimkan tautan
+                    untuk mengatur ulang password akunmu.
+                </p>
+            </div>
+            <div class="pm-auth__meta">&copy; <?= date('Y') ?> Presma UBSI — Bina Sarana Informatika</div>
+        </aside>
 
-<body class="bg-gradient-to-r from-blue-500 via-blue-700 to-blue-900 dark:from-blue-900 dark:via-blue-700 dark:to-blue-500">
-    <div class="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-        <div class="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
-            <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
-                <h1 class="text-4xl text-center font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">Forgot Password</h1>
+        <!-- Form side -->
+        <main class="pm-auth__form-side">
+            <div class="pm-auth__card">
+                <h1 class="text-center">Lupa Password</h1>
+                <p class="text-center">Kami akan mengirim tautan reset ke email Anda.</p>
+
+                <?php if (session('error')): ?>
+                    <div class="pm-alert pm-alert--error" role="alert">
+                        <i class="fas fa-circle-exclamation" aria-hidden="true"></i>
+                        <span><?= session('error') ?></span>
+                    </div>
+                <?php endif; ?>
+                <?php if (session('message')): ?>
+                    <div class="pm-alert pm-alert--success" role="status">
+                        <i class="fas fa-circle-check" aria-hidden="true"></i>
+                        <span><?= session('message') ?></span>
+                    </div>
+                <?php endif; ?>
 
                 <form action="<?= site_url('forgot_password/sendResetLink') ?>" method="POST">
-                    <div>
-                        <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email Address</label>
-                        <input type="email" name="email" id="email" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Masukkan Email Anda">
-                        <?php if (session('error')): ?>
-                            <span class="text-red-500 text-sm"><?= session('error') ?></span>
-                        <?php endif; ?>
+                    <?= csrf_field() ?>
+                    <div class="pm-field">
+                        <label class="pm-label" for="email">Email</label>
+                        <input class="pm-input" type="email" name="email" id="email"
+                            placeholder="nama@email.com" autocomplete="email" required>
                     </div>
 
-                    <button type="submit" class="mt-4 w-full text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                        Send Reset Link
+                    <button type="submit" class="pm-btn pm-btn--primary pm-btn--block">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Kirim Tautan Reset
                     </button>
                 </form>
+
+                <p class="pm-auth__foot">
+                    <a href="<?= site_url('login') ?>"><i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali ke login</a>
+                </p>
             </div>
-        </div>
+        </main>
     </div>
 </body>
 

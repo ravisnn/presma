@@ -1,47 +1,95 @@
-<!-- Navbar Section-->
-<nav class="bg-white dark:bg-gray-900 fixed w-full z-20 top-0 start-0 border-b border-gray-200 dark:border-gray-600">
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-        <a href="<?php echo site_url('index') ?>" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="<?php echo base_url(); ?>assets/Img/logo_bsi.png" class="h-12 w-12 rounded-lg" alt="UBSI Logo">
-            <!-- Menggunakan utility classes dari Tailwind -->
-            <span class="self-center text-xl font-regular whitespace-nowrap dark:text-white">Presma UBSI</span>
+<?php
+$activeNav = $activeNav ?? '';
+$navLinks = [
+    'home'     => ['label' => 'Home', 'url' => site_url('index')],
+    'prestasi' => ['label' => 'Prestasi', 'url' => site_url('prestasi')],
+    'kontak'   => ['label' => 'Kontak', 'url' => site_url('contact')],
+];
+?>
+<!-- Navbar -->
+<nav class="pm-nav" id="pmNav" data-default-active="<?= esc($activeNav) ?>">
+    <div class="pm-nav__inner">
+        <a href="<?php echo site_url('index') ?>" class="pm-nav__brand">
+            <img src="<?php echo base_url(); ?>assets/Img/BSI.png" alt="Logo UBSI">
+            <span>
+                Presma UBSI
+                <small>Prestasi Mahasiswa</small>
+            </span>
         </a>
-        <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-            <a href="<?php echo site_url('login') ?>">
-                <button type="button"
-                    class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                    Login
-                </button>
+
+        <div class="pm-nav__menu">
+            <?php foreach ($navLinks as $key => $link): ?>
+                <a href="<?= $link['url'] ?>"
+                    class="nav-link pm-nav__link <?= $activeNav === $key ? 'active is-active' : '' ?>"
+                    data-nav-key="<?= esc($key) ?>"
+                    <?= $activeNav === $key ? 'aria-current="page"' : '' ?>>
+                    <?= $link['label'] ?>
+                </a>
+            <?php endforeach; ?>
+        </div>
+
+        <div class="pm-nav__actions">
+            <a href="<?php echo site_url('login') ?>" class="pm-btn pm-btn--primary pm-btn--sm">
+                <i class="fas fa-right-to-bracket" aria-hidden="true"></i> Login
             </a>
-            <button data-collapse-toggle="navbar-sticky" type="button"
-                class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
-                aria-controls="navbar-sticky" aria-expanded="false">
-                <span class="sr-only">Open main menu</span>
-                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
-                    viewBox="0 0 17 14">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M1 1h15M1 7h15M1 13h15" />
-                </svg>
+            <button type="button" class="pm-nav__toggle" id="pmNavToggle"
+                aria-expanded="false" aria-controls="pmNavDrawer" aria-label="Buka menu navigasi">
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
-        <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
-            <ul
-                class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
-                <li>
-                    <a href="<?php echo site_url('index') ?>"
-                        class="block py-2 px-3 text-white bg-blue-700 rounded md:bg-transparent md:text-blue-700 md:p-0 md:dark:text-blue-500"
-                        aria-current="page">Home</a>
-                </li>
-                <li>
-                    <a href="<?php echo site_url('prestasi') ?>"
-                        class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 md:dark:hover:text-blue-500 dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">Prestasi</a>
-                </li>
-                <li>
-                    <a href="#kontak" onclick="smoothScroll('#kontak')"
-                        class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 md:dark:hover:text-blue-500 dark:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700">Kontak</a>
-                </li>
-            </ul>
-        </div>
+    </div>
+
+    <div class="pm-nav__drawer" id="pmNavDrawer">
+        <?php foreach ($navLinks as $key => $link): ?>
+            <a href="<?= $link['url'] ?>" class="nav-link <?= $activeNav === $key ? 'active is-active' : '' ?>"
+                data-nav-key="<?= esc($key) ?>"
+                <?= $activeNav === $key ? 'aria-current="page"' : '' ?>>
+                <?= $link['label'] ?>
+            </a>
+        <?php endforeach; ?>
     </div>
 </nav>
-<!-- End Navbar Section-->
+<!-- End Navbar -->
+
+<script>
+    (function () {
+        var nav = document.getElementById('pmNav');
+        var toggle = document.getElementById('pmNavToggle');
+        var drawer = document.getElementById('pmNavDrawer');
+
+        if (nav) {
+            var syncActiveLink = function () {
+                var activeKey = nav.getAttribute('data-default-active');
+
+                nav.querySelectorAll('[data-nav-key]').forEach(function (link) {
+                    var active = link.getAttribute('data-nav-key') === activeKey;
+                    link.classList.toggle('active', active);
+                    link.classList.toggle('is-active', active);
+
+                    if (active) {
+                        link.setAttribute('aria-current', 'page');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+            };
+
+            syncActiveLink();
+            window.addEventListener('hashchange', syncActiveLink);
+        }
+
+        if (toggle && drawer) {
+            toggle.addEventListener('click', function () {
+                var open = drawer.classList.toggle('is-open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        }
+
+        var onScroll = function () {
+            if (!nav) return;
+            nav.classList.toggle('is-scrolled', window.scrollY > 8);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    })();
+</script>

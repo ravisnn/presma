@@ -1,46 +1,53 @@
-<!-- Footer Section -->
-<footer class="py-12 pt-8 bg-gray-800 mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <!-- Tentang Kami -->
-            <div>
-                <h2 class="text-xl font-regular text-white mb-4">Tentang Kami</h2>
-                <p class="text-gray-300">Kami adalah lembaga pendidikan yang berkomitmen untuk
-                    menciptakan lingkungan belajar yang inspiratif bagi mahasiswa agar dapat meraih prestasi
-                    tertinggi.Prestasi mahasiswa merupakan cerminan dari dedikasi, keuletan, dan inovasi yang kami
-                    dukung di Presma UBSI.</p>
-            </div>
-            <!-- End Tentang Kami -->
-
-            <!-- Kontak -->
-            <div class="contact" id="kontak"">
-                    <h2 class=" text-xl font-regular text-white mb-4">Kontak</h2>
-                <p class="text-gray-300 mb-2">Email: Presma@gmail.com</p>
-                <p class="text-gray-300">Telepon: 08998371354</p>
-            </div>
-            <!-- End Kontak -->
-        </div>
-
-        <!-- Social Media -->
-        <div class="mt-8">
-            <h2 class="text-xl font-regular text-white mb-4">Ikuti Kami</h2>
-            <div class="flex space-x-4 text-white text-3xl">
-                <a href="#" class="text-gray-300 hover:text-blue-700" aria-label="Facebook">
-                    <i class="fa-brands fa-square-facebook"></i>
+<!-- Footer -->
+<footer class="pm-footer" id="kontak">
+    <div class="pm-container">
+        <div class="pm-footer__grid">
+            <section class="pm-footer__about" aria-labelledby="footer-brand">
+                <a class="pm-footer__brand" href="<?= site_url('index') ?>">
+                    <img src="<?= base_url('assets/Img/BSI.png') ?>" alt="" width="48" height="48">
+                    <span>
+                        <h3 id="footer-brand">Presma UBSI</h3>
+                        <small>Portal Prestasi Mahasiswa</small>
+                    </span>
                 </a>
-                <a href="#" class="text-gray-300 hover:text-blue-700" aria-label="Instagram">
-                    <i class="fab fa-square-instagram"></i>
-                </a>
-            </div>
-        </div>
-        <!-- End Social Media -->
+                <p>
+                    Ruang untuk menelusuri dan mendokumentasikan capaian mahasiswa
+                    Universitas Bina Sarana Informatika.
+                </p>
+            </section>
 
-        <!-- Hak Cipta -->
-        <div class="mt-8 text-white text-left font-regular">
-            <p>&copy; 2024 Presma UBSI. Hak Cipta Dilindungi.</p>
-        </div>
-        <!-- End Hak Cipta -->
+            <nav aria-label="Tautan footer">
+                <h4>Akses</h4>
+                <ul class="pm-footer__list">
+                    <li><a href="<?= site_url('index') ?>">Beranda</a></li>
+                    <li><a href="<?= site_url('prestasi') ?>">Data Prestasi</a></li>
+                    <li><a href="<?= site_url('login') ?>">Masuk</a></li>
+                </ul>
+            </nav>
 
+            <section aria-labelledby="footer-contact-title">
+                <h4 id="footer-contact-title">Informasi Kampus</h4>
+                <ul class="pm-footer__list pm-footer__contact">
+                    <li>
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
+                        <span><strong>Alamat</strong>Jl. Kramat Raya No. 98, RT.2/RW.9, Kwitang, Kec. Senen, Kota Jakarta Pusat, DKI Jakarta 10450</span>
+                    </li>
+                    <li>
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <span><strong>WhatsApp</strong><a href="https://wa.me/628119940851">+62 811-9940-851</a></span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <span><strong>Email</strong><a href="mailto:info@bsi.ac.id">info@bsi.ac.id</a></span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="pm-footer__bottom">
+            <span>&copy; <?= date('Y') ?> Presma UBSI. Hak Cipta Dilindungi.</span>
+            <span>Universitas Bina Sarana Informatika</span>
+        </div>
     </div>
 </footer>
-<!-- End Footer Section -->
+<!-- End Footer -->

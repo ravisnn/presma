@@ -1,101 +1,98 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="<?php echo base_url(); ?>assets/Img/BSI.png" type="image/png">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="<?php echo base_url(); ?>assets/fontawesome-free-6.5.1-web/css/all.css">
-    <title>Dashboard Admin</title>
-</head>
+<?php $pageTitle = 'Presma UBSI - Dashboard Admin'; $activeSide = 'dashboard'; ?>
+<?php include('Template/head.php'); ?>
 
 <body>
+    <?php include('Template/sidebar.php'); ?>
 
-<?php include('Template/sidebar.php'); ?>
+    <div class="pm-app">
+        <?php include('Template/topbar.php'); ?>
 
-<!-- Header Section -->
-<div class="p-4 sm:ml-64">
-    <div class="p-1 rounded-lg bg-white dark:bg-gray-800">
-        <div class="flex justify-between items-center mb-4">
-            <h2 class="text-2xl font-regular">Dashboard</h2>
-            <div class="flex items-center">
-                <div class="relative inline-block text-left">
-                    <img id="avatarButton" type="button" data-dropdown-toggle="userDropdown"
-                        data-dropdown-placement="bottom-start" class="w-10 h-10 rounded-full cursor-pointer"
-                        src="<?php echo base_url(); ?>assets/Img/user.png" alt="User dropdown">
+        <!-- Welcome -->
+        <section class="pm-welcome pm-reveal">
+            <h2>Selamat datang, <?= esc(isset($user['nama']) ? $user['nama'] : (session()->get('nama') ?: 'Admin')) ?>!</h2>
+            <p>Kelola data prestasi dan pengguna mahasiswa UBSI dari satu tempat.</p>
+        </section>
 
-                    <!-- Profile Menu -->
-                    <div id="userDropdown"
-                        class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 dark:divide-gray-600">
-                        <div class="px-4 py-3 text-sm text-gray-900 dark:text-white">
-                            <div><?php echo $user['nama']; ?></div>
-                        </div>
-                        <div class="py-1">
-                            <a href="<?php echo site_url('logout') ?>"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Sign
-                                out</a>
-                        </div>
-                    </div>
+        <!-- Stats -->
+        <section class="pm-grid pm-grid--2 pm-mb-6" aria-label="Ringkasan data">
+            <div class="pm-stat-card pm-reveal">
+                <div class="pm-stat-card__icon">
+                    <i class="fas fa-users" aria-hidden="true"></i>
+                </div>
+                <div class="pm-stat-card__body">
+                    <h3>Jumlah Pengguna</h3>
+                    <?php $userCount = isset($userCount) && is_numeric($userCount) ? (string) $userCount : '0'; ?>
+                    <strong><?= esc($userCount) ?></strong>
+                    <span>Pengguna terdaftar di sistem</span>
                 </div>
             </div>
-        </div>
-        <!-- End Header Section -->
 
-        <!-- Dashboard Section with Welcome Message -->
-        <div class="bg-white p-8 rounded shadow-md w-full">
-                <h2 class="text-lg font-regular mb-4">Selamat datang, <?= esc($user['nama']); ?>!</h2>
-                <p class="mb-6 text-gray-500">Semoga hari Anda menyenangkan!</p>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Card for Prestasi Count -->
-                    <div class="bg-blue-100 p-6 rounded-lg shadow-md">
-                        <h5 class="text-xl font-semibold text-gray-800">Jumlah Pengguna</h5>
-                        <p class="text-lg text-gray-600 mt-2"><?= esc($userCount); ?> Pengguna terdaftar di sistem.</p>
-                    </div>
-
-                    <!-- Card for Sertifikat Count -->
-                    <div class="bg-green-100 p-6 rounded-lg shadow-md">
-                        <h5 class="text-xl font-semibold text-gray-800">Jumlah Prestasi</h5>
-                        <p class="text-lg text-gray-600 mt-2"><?= esc($prestasiCount); ?> Prestasi yang dikelola oleh admin.</p>
-                    </div>
+            <div class="pm-stat-card pm-reveal" style="--pm-delay:100ms">
+                <div class="pm-stat-card__icon pm-stat-card__icon--amber">
+                    <i class="fas fa-trophy" aria-hidden="true"></i>
                 </div>
-        </div>
-        <!-- End Dashboard Section -->
+                <div class="pm-stat-card__body">
+                    <h3>Jumlah Prestasi</h3>
+                    <?php $prestasiCount = isset($prestasiCount) && is_numeric($prestasiCount) ? (string) $prestasiCount : '0'; ?>
+                    <strong><?= esc($prestasiCount) ?></strong>
+                    <span>Prestasi dikelola oleh admin</span>
+                </div>
+            </div>
+        </section>
 
-        <!-- Flowbite JS-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+        <!-- Quick actions -->
+        <section class="pm-card pm-card--pad pm-reveal" aria-label="Aksi cepat">
+            <h2 class="pm-quick-title">Aksi Cepat</h2>
+            <div class="pm-actions">
+                <a href="<?= site_url('form_admin') ?>" class="pm-btn pm-btn--primary">
+                    <i class="fas fa-file-pen" aria-hidden="true"></i> Input Data Admin
+                </a>
+                <a href="<?= site_url('form') ?>" class="pm-btn pm-btn--outline">
+                    <i class="fas fa-plus" aria-hidden="true"></i> Input Prestasi
+                </a>
+                <a href="<?= site_url('table_admin') ?>" class="pm-btn pm-btn--outline">
+                    <i class="fas fa-table" aria-hidden="true"></i> Lihat Tabel Admin
+                </a>
+                <a href="<?= site_url('table') ?>" class="pm-btn pm-btn--outline">
+                    <i class="fas fa-table-list" aria-hidden="true"></i> Lihat Tabel Prestasi
+                </a>
+            </div>
+        </section>
+    </div>
 
-        <!-- Sweetalert JS-->
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.querySelectorAll('.pm-reveal').forEach(function (el) {
+            el.classList.add('is-visible');
+        });
 
-        <script>
-            <?php if (session()->getFlashdata('success')): ?>
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Success',
-                    text: '<?= session()->getFlashdata('success') ?>',
-                    showConfirmButton: true,
-                    timer: 1500
-                });
-            <?php endif; ?>
+        <?php if (session()->getFlashdata('success')): ?>
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil',
+                text: '<?= session()->getFlashdata('success') ?>',
+                showConfirmButton: true,
+                timer: 1500
+            });
+        <?php endif; ?>
 
-            <?php if (session()->getFlashdata('errors')): ?>
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    html: '<ul><?php foreach (session()->getFlashdata('errors') as $error): ?><li><?= $error ?></li><?php endforeach; ?></ul>',
-                });
-            <?php endif; ?>
+        <?php if (session()->getFlashdata('errors')): ?>
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal',
+                html: '<ul><?php foreach (session()->getFlashdata('errors') as $error): ?><li><?= $error ?></li><?php endforeach; ?></ul>',
+            });
+        <?php endif; ?>
 
-            <?php if (session()->getFlashdata('error')): ?>
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    text: '<?= session()->getFlashdata('error') ?>',
-                });
-            <?php endif; ?>
-        </script>
+        <?php if (session()->getFlashdata('error')): ?>
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal',
+                text: '<?= session()->getFlashdata('error') ?>',
+            });
+        <?php endif; ?>
+    </script>
 </body>
 
 </html>

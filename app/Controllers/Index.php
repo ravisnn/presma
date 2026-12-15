@@ -9,8 +9,8 @@ use App\Models\UsersModel;
 
 class Index extends BaseController
     {
-    protected $prestasiModel;
-    protected $userModel;
+    protected PrestasiModel $prestasiModel;
+    protected UsersModel $userModel;
 
     public function __construct()
     {
@@ -25,7 +25,24 @@ class Index extends BaseController
 
     public function index()
     {
-        return view('index');
+        $db = \Config\Database::connect();
+
+        $prestasiCount = $this->prestasiModel->countAllResults();
+        $mahasiswaCount = (int) $db->table('prestasi')->select('COUNT(DISTINCT nim) as jml')->get()->getRow()->jml;
+        $kategoriCount = (int) $db->table('prestasi')->select('COUNT(DISTINCT kategori) as jml')->get()->getRow()->jml;
+        $kampusCount = (int) $db->table('prestasi')->select('COUNT(DISTINCT kampus) as jml')->get()->getRow()->jml;
+
+        return view('index', [
+            'prestasiCount' => $prestasiCount,
+            'mahasiswaCount' => $mahasiswaCount,
+            'kategoriCount' => $kategoriCount,
+            'kampusCount' => $kampusCount,
+        ]);
+    }
+
+    public function contact()
+    {
+        return view('contact');
     }
 
     public function prestasi()
@@ -341,6 +358,14 @@ class Index extends BaseController
 
         $id = $this->request->getPost('id');
         $prestasiData = $this->prestasiModel->find($id);
+
+        $page = max(1, (int) $this->request->getPost('page_prestasi'));
+        $tableUrl = '/table?page_prestasi=' . $page;
+
+        if (!$id || !$prestasiData) {
+            return redirect()->to($tableUrl)->with('error', 'Data prestasi tidak ditemukan.');
+        }
+
         $existingNIM = $prestasiData['nim'];
 
         $currentNIM = $this->request->getPost('nim');
@@ -433,7 +458,7 @@ class Index extends BaseController
         ]);
 
         if (!$this->validate($validation->getRules())) {
-            return redirect()->back()->withInput()->with('errors', $validation->getErrors());
+            return redirect()->to($tableUrl)->withInput()->with('errors', $validation->getErrors());
         }
 
         $id = $this->request->getPost('id');
@@ -441,21 +466,17 @@ class Index extends BaseController
         // Periksa apakah ID telah disediakan
         if (!$id) {
             // Redirect ke halaman yang sesuai jika ID tidak ada
-            return redirect()->to('/table')->with('error', 'ID prestasi tidak valid.');
+            return redirect()->to($tableUrl)->with('error', 'ID prestasi tidak valid.');
         }
 
         $gambar = $this->request->getFile('gambar');
+        $gambarName = $this->request->getPost('old_gambar');
 
-        // Cek apakah gambar baru diunggah
         if ($gambar && $gambar->isValid() && !$gambar->hasMoved()) {
-            $gambarName = $gambar->getName();
-            $gambar->move('./assets/Img', $gambarName);
-            $data['gambar'] = $gambarName;  // Set gambar baru di data
-        } else {
-            $data['gambar'] = $this->request->getPost('old_gambar');  // Gunakan gambar lama
+            $gambarName = $gambar->getRandomName();
+            $gambar->move(FCPATH . 'assets/Img', $gambarName);
         }
-        // Lakukan validasi input data jika diperlukan
-        // Proses update data menggunakan model
+
         $data = [
             'nama' => $this->request->getPost('nama'),
             'nim' => $this->request->getPost('nim'),
@@ -468,7 +489,7 @@ class Index extends BaseController
             'tingkat' => $this->request->getPost('tingkat'),
             'judul' => $this->request->getPost('judul'),
             'isi' => $this->request->getPost('isi'),
-            'gambar' => $data['gambar'],
+            'gambar' => $gambarName,
         ];
 
         // Lakukan pengecekan apakah data dengan ID yang sesuai ada dalam database
@@ -476,14 +497,14 @@ class Index extends BaseController
 
         if (!$prestasi) {
             // Redirect ke halaman yang sesuai jika data tidak ditemukan
-            return redirect()->to('/table')->with('error', 'Data prestasi tidak ditemukan.');
+            return redirect()->to($tableUrl)->with('error', 'Data prestasi tidak ditemukan.');
         }
 
         // Lakukan proses pembaruan data menggunakan model
         $this->prestasiModel->update($id, $data);
 
         // Tampilkan SweetAlert success
-        return redirect()->to('/table')->with('success', 'Data prestasi berhasil diubah.');
+        return redirect()->to($tableUrl)->with('success', 'Data prestasi berhasil diubah.');
     }
     
     public function delete()
@@ -675,7 +696,7 @@ class Index extends BaseController
         return redirect()->to('/cek_prestasi')->with('success', 'Data mahasiswa berhasil diperbarui.');
     }
 
-    public function blog($id)
+    public function blog(int $id)
     {
         $prestasiModel = new PrestasiModel();
 
@@ -900,6 +921,13 @@ class Index extends BaseController
 
         $id = $this->request->getPost('id');
         $userData = $this->userModel->find($id);
+        $page = max(1, (int) $this->request->getPost('page_admin'));
+        $tableUrl = '/table_admin?page_admin=' . $page;
+
+        if (!$id || !$userData) {
+            return redirect()->to($tableUrl)->with('error', 'Data pengguna tidak ditemukan.');
+        }
+
         $existingEmail = $userData['email'];
 
         $currentEmail = $this->request->getPost('email');
@@ -985,7 +1013,7 @@ class Index extends BaseController
         ]);
 
         if (!$this->validate($validation->getRules())) {
-            return redirect()->back()->withInput()->with('errors', $validation->getErrors());
+            return redirect()->to($tableUrl)->withInput()->with('errors', $validation->getErrors());
         }
         $usersModel = new UsersModel();
 
@@ -1011,7 +1039,10 @@ class Index extends BaseController
         }
 
         $admin = $usersModel->find($id);
-        $existingCertificates = !empty($admin['sertifikat']) ? explode(',', $admin['sertifikat']) : [];
+        $existingCertificates = [];
+        if (is_array($admin) && isset($admin['sertifikat']) && is_string($admin['sertifikat']) && $admin['sertifikat'] !== '') {
+            $existingCertificates = explode(',', $admin['sertifikat']);
+        }
         
         // Tangani file sertifikat yang diunggah
         $sertifikat = $this->request->getFileMultiple('sertifikat');
@@ -1044,9 +1075,9 @@ class Index extends BaseController
         $data['sertifikat'] = implode(',', $fileNames);
         
         if ($usersModel->update($id, $data)) {
-            return redirect()->to('/table_admin')->with('success', 'Data admin berhasil diperbarui.');
+            return redirect()->to($tableUrl)->with('success', 'Data admin berhasil diperbarui.');
         } else {
-            return redirect()->back()->with('error', 'Gagal memperbarui data admin.');
+            return redirect()->to($tableUrl)->with('error', 'Gagal memperbarui data admin.');
         }
     }
 
@@ -1152,36 +1183,41 @@ class Index extends BaseController
             return redirect()->to('/login');
         }
 
-        $jenis = $this->request->getPost('jenis');
-        $pesan = $this->request->getPost('pesan');
+        $jenis = trim((string) $this->request->getPost('jenis'));
+        $pesan = trim((string) $this->request->getPost('pesan'));
+        $jenisLaporan = ['Kendala', 'Kritik', 'Saran'];
 
-        // Setup SendGrid API
-        $sendgrid = new \SendGrid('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');
-        $email = new \SendGrid\Mail\Mail();
-        $email->setFrom($user['email'], $user['nama']);
-        $email->setSubject($jenis);
-        $email->addTo('rangga.virgii@gmail.com');  // Ganti dengan email admin
-        $email->addContent("text", "
-        Jenis: {$jenis}
-        Dari: {$user['nama']} ({$user['email']})
-        Pesan:
-        {$pesan}
-        ");
+        if (!in_array($jenis, $jenisLaporan, true) || $pesan === '') {
+            return redirect()->back()->withInput()->with('error', 'Pilih jenis laporan dan isi pesan terlebih dahulu.');
+        }
+
+        $emailConfig = config('Email');
+        if ($emailConfig->fromEmail === '' || $emailConfig->SMTPUser === '' || $emailConfig->SMTPPass === '') {
+            return redirect()->back()->withInput()->with('error', 'Konfigurasi Gmail SMTP belum lengkap. Periksa pengaturan email di file .env.');
+        }
 
         try {
-            $response = $sendgrid->send($email);
+            $mailer = service('email');
+            $mailer->setFrom($emailConfig->fromEmail, $emailConfig->fromName ?: 'Presma UBSI');
+            $mailer->setTo($emailConfig->SMTPUser);
+            $mailer->setReplyTo($user['email'], $user['nama'] ?? '');
+            $mailer->setSubject('Laporan Presma UBSI - ' . $jenis);
+            $mailer->setMailType('text');
+            $mailer->setMessage(
+                "Jenis: {$jenis}\n"
+                . "Dari: {$user['nama']} ({$user['email']})\n\n"
+                . "Pesan:\n{$pesan}"
+            );
 
-            // Memeriksa status code dan respons dari SendGrid
-            if ($response->statusCode() == 202) {
+            if ($mailer->send()) {
                 return redirect()->to('/report')->with('success', 'Pesan berhasil dikirim.');
-            } else {
-                // Ambil detail error lebih lanjut dari response body
-                $responseBody = $response->body();
-                return redirect()->to('/report')->with('error', 'Gagal mengirim pesan. Status Code: ' . $response->statusCode() . '. Response: ' . $responseBody);
             }
-        } catch (\Exception $e) {
-            // Menangkap dan menampilkan error exception secara lengkap
-            return redirect()->to('/report')->with('error', 'Gagal mengirim pesan. Error: ' . $e->getMessage());
+
+            log_message('error', 'Gmail SMTP gagal mengirim laporan kritik dan saran.');
+        } catch (\Throwable) {
+            log_message('error', 'Terjadi kesalahan saat mengirim laporan kritik dan saran melalui Gmail SMTP.');
         }
+
+        return redirect()->back()->withInput()->with('error', 'Gagal mengirim laporan. Periksa konfigurasi Gmail SMTP atau coba kembali.');
     }
 }

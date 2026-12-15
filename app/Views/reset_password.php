@@ -1,88 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+$pageTitle = 'Presma UBSI - Reset Password';
+$token = isset($token) && is_string($token) ? $token : '';
+?>
+<?php include('Template/head.php'); ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="<?php echo base_url(); ?>assets/Img/BSI.png" type="image/png">
-    <title>Reset Password</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.16/dist/tailwind.min.css" rel="stylesheet">
-</head>
+<body>
+    <div class="pm-auth">
+        <!-- Brand panel -->
+        <aside class="pm-auth__panel">
+            <div class="pm-auth__brand">
+                <img src="<?= base_url('assets/Img/BSI.png') ?>" alt="Logo UBSI">
+                <span>Presma UBSI</span>
+            </div>
+            <div class="pm-auth__copy">
+                <h2>Atur ulang password</h2>
+                <p>
+                    Buat password baru yang kuat untuk mengamankan akun
+                    prestasimu di Presma UBSI.
+                </p>
+            </div>
+            <div class="pm-auth__meta">&copy; <?= date('Y') ?> Presma UBSI — Bina Sarana Informatika</div>
+        </aside>
 
-<style>
-    .relative {
-        position: relative;
-    }
-    .absolute {
-        position: absolute;
-    }
-    .inset-y-0 {
-        top: 50%;
-        transform: translateY(-50%);
-    }
-    .right-0 {
-        right: 0;
-    }
-    .flex {
-        display: flex;
-    }
-    .items-center {
-        align-items: center;
-    }
-    .justify-center {
-        justify-content: center;
-    }
-</style>
+        <!-- Form side -->
+        <main class="pm-auth__form-side">
+            <div class="pm-auth__card">
+                <h1 class="text-center">Reset Password</h1>
+                <p class="text-center">Masukkan password baru Anda di bawah ini.</p>
 
-<body class="bg-gradient-to-r from-blue-500 via-blue-700 to-blue-900 dark:from-blue-900 dark:via-blue-700 dark:to-blue-500">
-    <div class="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-        <div class="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
-            <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
-                <h1 class="text-4xl text-center font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">Reset Your Password</h1>
+                <?php if (session('error')): ?>
+                    <div class="pm-alert pm-alert--error" role="alert">
+                        <i class="fas fa-circle-exclamation" aria-hidden="true"></i>
+                        <span><?= session('error') ?></span>
+                    </div>
+                <?php endif; ?>
 
-                <!-- Reset Password Form -->
                 <form action="<?= site_url('forgot_password/updatePassword') ?>" method="POST">
-                    <!-- Token hidden field -->
+                    <?= csrf_field() ?>
                     <input type="hidden" name="token" value="<?= esc($token) ?>">
 
-                    <div class="relative flex items-center">
-                        <label for="password" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password Baru</label>
-                        <input type="password" name="password" id="password" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Masukkan Password Baru" required>
-                        
-                        <!-- Eye Icon Button -->
-                        <button type="button" onclick="togglePassword()"
-                            class="absolute inset-y-0 right-0 flex items-center justify-center px-2 text-gray-600 dark:text-gray-400">
-                            <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542 7-.274.76-.624 1.466-1.042 2.105M15 12a3 3 0 11-6 0 3 3 0 016 0zm6.042 2.105A10.042 10.042 0 0112 19c-4.478 0-8.268-2.943-9.542-7 .274-.76.624-1.466 1.042-2.105"></path>
-                            </svg>
-                        </button>
+                    <div class="pm-field">
+                        <label class="pm-label" for="password">Password Baru</label>
+                        <div style="position:relative">
+                            <input class="pm-input" type="password" name="password" id="password"
+                                placeholder="Masukkan password baru" autocomplete="new-password"
+                                minlength="8" required style="padding-right:2.75rem">
+                            <button type="button" id="togglePassword" aria-label="Tampilkan password"
+                                style="position:absolute;top:0;right:0;height:100%;padding:0 .9rem;background:none;border:0;color:#64748B;cursor:pointer">
+                                <i class="fas fa-eye-slash" id="eyeIcon" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <?php if (isset(session('errors')['password'])): ?>
+                            <span class="pm-error"><?= session('errors')['password'] ?></span>
+                        <?php endif; ?>
                     </div>
 
-                    <button type="submit" class="mt-4 w-full text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                        Update Password
+                    <button type="submit" class="pm-btn pm-btn--primary pm-btn--block">
+                        <i class="fas fa-key" aria-hidden="true"></i> Perbarui Password
                     </button>
                 </form>
+
+                <p class="pm-auth__foot">
+                    <a href="<?= site_url('login') ?>"><i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali ke login</a>
+                </p>
             </div>
-        </div>
+        </main>
     </div>
 
-    <!-- Toggle Password JS -->
     <script>
-        function togglePassword() {
-            var passwordField = document.getElementById('password');
-            var eyeIcon = document.getElementById('eyeIcon');
-            if (passwordField.type === 'password') {
-                passwordField.type = 'text';
-                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542 7-.274.76-.624 1.466-1.042 2.105M15 12a3 3 0 11-6 0 3 3 0 016 0zm6.042 2.105A10.042 10.042 0 0112 19c-4.478 0-8.268-2.943-9.542-7 .274-.76.624-1.466 1.042-2.105"></path>';
-            } else {
-                passwordField.type = 'password';
-                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542 7-.274.76-.624 1.466-1.042 2.105"></path>';
-            }
-        }
+        (function () {
+            var btn = document.getElementById('togglePassword');
+            var field = document.getElementById('password');
+            var icon = document.getElementById('eyeIcon');
+            if (!btn || !field || !icon) return;
+            btn.addEventListener('click', function () {
+                var show = field.type === 'password';
+                field.type = show ? 'text' : 'password';
+                icon.className = show ? 'fas fa-eye' : 'fas fa-eye-slash';
+                btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+                btn.setAttribute('title', show ? 'Sembunyikan password' : 'Tampilkan password');
+            });
+        })();
     </script>
-    <!-- End Toggle Password JS -->
-     
 </body>
 
 </html>

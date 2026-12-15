@@ -1,151 +1,211 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php $pageTitle = 'Presma UBSI - Prestasi Mahasiswa';
+$activeNav = 'home'; ?>
+<?php include('Template/head.php'); ?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="<?php echo base_url(); ?>assets/Img/BSI.png" type="image/png">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="<?php echo base_url(); ?>assets/fontawesome-free-6.5.1-web/css/all.css">
-    <title>Presma UBSI</title>
-</head>
-<style>
-    section {
-        background-color: #fff;
-    }
+<body class="pm-page pm-landing">
 
-    html {
-        scroll-behavior: smooth;
-    }
+    <?php include('Template/navbar.php'); ?>
 
-    .contact {
-        margin-left: 40px;
-    }
-
-    .hero {
-        margin-top: 60px;
-    }
-
-    image {
-        margin: auto;
-    }
-
-
-    /* Media query untuk tampilan mobile */
-    @media screen and (max-width: 768px) {
-        .contact {
-            margin-top: 20px;
-            margin-left: 0;
-        }
-
-        .image {
-            margin-left: 100px;
-        }
-    }
-
-    /* Media query untuk tampilan mobile yang lebih kecil */
-    @media screen and (max-width: 480px) {
-        .contact {
-            margin-top: 20px;
-            margin-left: 0;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-        }
-    }
-</style>
-
-<body>
-
-    <!-- Navbar Section -->
-    <?php include ('Template/navbar.php'); ?>
-
-    <!-- Hero Section -->
-    <section>
-        <div class="hero mx-auto max-w-screen-3xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
-                <div class="relative h-64 overflow-hidden rounded-lg sm:h-80 lg:order-last lg:h-full">
-                    <img alt="" src="<?php echo base_url(); ?>assets/Img/Prestasi Mahasiswa.jpg"
-                        class="absolute inset-0 h-full w-full object-cover" />
-                </div>
-
-                <div class="lg:py-24">
-                    <h2 class="text-3xl font-regular sm:text-4xl">Presma UBSI</h2>
-
-                    <p class="mt-4 text-gray-600">
-                        Selamat datang di Presma UBSI, platform untuk mendokumentasikan dan merayakan berbagai prestasi
-                        yang telah diraih oleh mahasiswa Universitas Bina Sarana Informatika.
-                    </p>
-
-                    <a href="<?php echo site_url('login') ?>">
-                        <button type="button"
-                            class="mt-5 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-m px-6 py-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                            Login
-                        </button>
+    <!-- Hero -->
+    <header class="pm-hero">
+        <div class="pm-container pm-hero__grid">
+            <div class="pm-reveal">
+                <h1>Raih, Dokumentasikan, Rayakan Prestasimu</h1>
+                <p class="pm-hero__lead">
+                    Presma UBSI adalah pusat dokumentasi prestasi mahasiswa UBSI.
+                    Catat setiap capaian, unggah sertifikat, dan tampilkan karya terbaikmu
+                    dalam satu platform yang rapi dan terverifikasi.
+                </p>
+                <div class="pm-hero__ctas">
+                    <a href="<?= site_url('prestasi') ?>" class="pm-btn pm-btn--primary">
+                        <i class="fas fa-trophy" aria-hidden="true"></i> Lihat Data Prestasi
                     </a>
+                    <a href="<?= site_url('login') ?>" class="pm-btn pm-btn--ghost-light">
+                        <i class="fas fa-right-to-bracket" aria-hidden="true"></i> Masuk Akun
+                    </a>
+                </div>
+            </div>
 
+            <div class="pm-hero__media pm-reveal" style="--pm-delay:100ms">
+                <img src="<?= base_url('assets/Img/Prestasi Mahasiswa.jpg') ?>"
+                    alt="Mahasiswa UBSI meraih prestasi">
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="pm-stats">
+        <div class="pm-container">
+            <div class="pm-stats__grid pm-reveal">
+                <div class="pm-stat">
+                    <div class="pm-stat__num"><?= isset($prestasiCount) ? (int) $prestasiCount : 0 ?></div>
+                    <div class="pm-stat__label">Total Prestasi</div>
+                </div>
+                <div class="pm-stat">
+                    <div class="pm-stat__num"><?= isset($mahasiswaCount) ? (int) $mahasiswaCount : 0 ?></div>
+                    <div class="pm-stat__label">Mahasiswa Berprestasi</div>
+                </div>
+                <div class="pm-stat">
+                    <div class="pm-stat__num"><?= isset($kategoriCount) ? (int) $kategoriCount : 0 ?></div>
+                    <div class="pm-stat__label">Kategori Prestasi</div>
+                </div>
+                <div class="pm-stat">
+                    <div class="pm-stat__num"><?= isset($kampusCount) ? (int) $kampusCount : 0 ?></div>
+                    <div class="pm-stat__label">Kampus Terlibat</div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- End Hero Section-->
 
-    <!-- Visi and Mission Section-->
-    <section class="bg-white dark:bg-gray-800 py-20 mb-8">
-        <div class="max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 justify-center">
-                <!-- Visi Section -->
-                <div
-                    class="bg-transparent dark:bg-gray-900 p-6 rounded-lg border border-2 border-solid border-black mr-3">
-                    <h2 class="text-3xl font-regular text-gray-800 dark:text-white text-center mb-4">Visi</h2>
-                    <p class="font-regular text-gray-800 dark:text-gray-300">Menjadi lembaga pendidikan
-                        yang
-                        mempersiapkan
-                        mahasiswa
-                        menjadi pemimpin masa depan yang berprestasi dan berkontribusi secara positif dalam masyarakat.
+    <!-- Fitur -->
+    <section class="pm-section">
+        <div class="pm-container">
+            <div class="pm-section-head pm-reveal">
+                <h2 class="pm-title-lg">Semua prestasi dalam satu tempat</h2>
+                <p>Platform terstruktur untuk mencatat, memverifikasi, dan menampilkan capaian mahasiswa.</p>
+            </div>
+
+            <div class="pm-zigzag">
+                <article class="pm-zzrow pm-reveal">
+                    <div class="pm-zzrow__text">
+                        <h3><i class="fas fa-database" aria-hidden="true"></i>Dokumentasi Terpusat</h3>
+                        <p>Nama, kegiatan, tahun, dan kategori prestasi tercatat dalam satu basis data, sehingga mudah ditemukan kembali.</p>
+                    </div>
+                </article>
+
+                <article class="pm-zzrow pm-reveal" style="--pm-delay:100ms">
+                    <div class="pm-zzrow__text">
+                        <h3><i class="fas fa-certificate" aria-hidden="true"></i>Sertifikat Terverifikasi</h3>
+                        <p>Unggah sertifikat pendukung agar setiap prestasi dapat diverifikasi keasliannya.</p>
+                    </div>
+                </article>
+
+                <article class="pm-zzrow pm-reveal" style="--pm-delay:200ms">
+                    <div class="pm-zzrow__text">
+                        <h3><i class="fas fa-chart-line" aria-hidden="true"></i>Rekap Instan</h3>
+                        <p>Dashboard admin dan mahasiswa menampilkan jumlah prestasi secara real-time.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi & Misi -->
+    <section class="pm-section pm-section--white">
+        <div class="pm-container">
+            <div class="pm-section-head pm-reveal">
+                <h2 class="pm-title-lg">Arah dan komitmen kami</h2>
+            </div>
+
+            <div class="pm-visi-misi">
+                <div class="pm-card pm-card--pad pm-reveal">
+                    <h3>Visi</h3>
+                    <p class="pm-mb-0 pm-muted">
+                        Menjadi lembaga pendidikan yang mempersiapkan mahasiswa menjadi pemimpin
+                        masa depan yang berprestasi dan berkontribusi secara positif dalam masyarakat.
                     </p>
                 </div>
-                <!-- End Visi Section -->
 
-                <!-- Misi Section -->
-                <div class="bg-transparent dark:bg-gray-900 p-6 rounded-lg border border-2 border-solid border- ml-3">
-                    <h2 class="text-3xl font-regular text-gray-800 dark:text-white text-center mb-4">Misi</h2>
-                    <ul class="font-regular text-gray-800 list-disc pl-6">
-                        <li class="dark:text-gray-300">Memberikan pendidikan berkualitas yang
-                            mempersiapkan mahasiswa untuk menghadapi tantangan di dunia nyata.</li>
-                        <li class="dark:text-gray-300">Mendorong inovasi dan penelitian yang menghasilkan
-                            solusi yang berdampak bagi masyarakat.</li>
-                        <li class="dark:text-gray-300">Menyediakan lingkungan belajar yang inklusif dan
-                            mendukung.</li>
-                        <li class="dark:text-gray-300">Membina sikap kepemimpinan, etika, dan tanggung
-                            jawab sosial pada mahasiswa.</li>
+                <div class="pm-card pm-card--pad pm-reveal" style="--pm-delay:100ms">
+                    <h3>Misi</h3>
+                    <ul class="pm-mb-0 pm-mission-list">
+                        <li>Memberikan pendidikan berkualitas yang mempersiapkan mahasiswa menghadapi tantangan dunia nyata.</li>
+                        <li>Mendorong inovasi dan penelitian yang berdampak bagi masyarakat.</li>
+                        <li>Menyediakan lingkungan belajar yang inklusif dan mendukung.</li>
+                        <li>Membina kepemimpinan, etika, dan tanggung jawab sosial mahasiswa.</li>
                     </ul>
                 </div>
-                <!-- End Misi Section -->
             </div>
         </div>
     </section>
-    <!-- End Visi and Mission Section -->
 
-    <!-- Footer Section -->
-    <?php include ('Template/footer.php'); ?>
+    <!-- Galeri -->
+    <section class="pm-section">
+        <div class="pm-container">
+            <div class="pm-section-head pm-reveal">
+                <h2 class="pm-title-lg">Momen prestasi mahasiswa</h2>
+                <p>Sekilas dokumentasi kegiatan dan capaian mahasiswa UBSI.</p>
+            </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+            <div class="pm-gallery pm-reveal">
+                <figure>
+                    <img src="<?= base_url('assets/Img/Prestasi Mahasiswa 3.jpg') ?>" alt="Dokumentasi prestasi mahasiswa 1" loading="lazy">
+                    <figcaption>Award Ceremony</figcaption>
+                </figure>
+                <figure>
+                    <img src="<?= base_url('assets/Img/Prestasi Mahasiswa 5.jpg') ?>" alt="Dokumentasi prestasi mahasiswa 2" loading="lazy">
+                    <figcaption>Kejuaraan Nasional</figcaption>
+                </figure>
+                <figure>
+                    <img src="<?= base_url('assets/Img/Prestasi Mahasiswa 6.jpg') ?>" alt="Dokumentasi prestasi mahasiswa 3" loading="lazy">
+                    <figcaption>Seminar &amp; Workshop</figcaption>
+                </figure>
+                <figure>
+                    <img src="<?= base_url('assets/Img/Prestasi Mahasiswa 7.jpg') ?>" alt="Dokumentasi prestasi mahasiswa 4" loading="lazy">
+                    <figcaption>Graduation Day</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
 
-    <!-- Contact JS -->
+    <!-- Quote -->
+    <section class="pm-section pm-section--white">
+        <div class="pm-container">
+            <figure class="pm-quote pm-reveal">
+                <blockquote>
+                    "Prestasi bukan sekadar piala di lemari. Ia adalah bukti bahwa kerja keras, disiplin, dan keberanian untuk mencoba selalu membuahkan hasil.”
+                </blockquote>
+                <figcaption>
+                    <strong>Presma UBSI</strong>
+                    Semangat mahasiswa Universitas Bina Sarana Informatika
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="pm-section">
+        <div class="pm-container">
+            <div class="pm-cta pm-reveal">
+                <h2 class="pm-title-lg">Siap mencatat prestasimu?</h2>
+                <p>Masuk ke akunmu, unduh sertifikat, dan biarkan seluruh kampus melihat capaian terbaikmu.</p>
+                <a href="<?= site_url('login') ?>" class="pm-btn pm-btn--primary">
+                    <i class="fas fa-rocket" aria-hidden="true"></i> Mulai Sekarang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <?php include('Template/footer.php'); ?>
+
     <script>
-        function smoothScroll(target) {
-            var targetElement = document.querySelector(target);
-            window.scrollTo({
-                top: targetElement.offsetTop,
-                behavior: 'smooth'
-            });
-        }
-    </script>
-    <!-- End Contact JS -->
+        (function() {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+            // Reveal on scroll
+            var reveals = document.querySelectorAll('.pm-reveal');
+            if (reduce || !('IntersectionObserver' in window)) {
+                reveals.forEach(function(el) {
+                    el.classList.add('is-visible');
+                });
+            } else {
+                var io = new window['IntersectionObserver'](function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+                reveals.forEach(function(el) {
+                    io.observe(el);
+                });
+            }
+        })();
+    </script>
 </body>
 
 </html>
