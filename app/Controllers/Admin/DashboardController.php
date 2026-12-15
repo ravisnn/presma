@@ -27,11 +27,8 @@ class DashboardController extends BaseController
             return redirect()->to('/login');
         }
 
-        $usersModel = new UsersModel();
-        $prestasiModel = new PrestasiModel();
-
         // Ambil data user berdasarkan user_id
-        $user = $usersModel->find($userId);
+        $user = $this->userModel->find($userId);
 
         // Pastikan user ditemukan di database
         if (!$user) {
@@ -39,11 +36,11 @@ class DashboardController extends BaseController
         }
 
         // Ambil jumlah pengguna dan jumlah prestasi yang dikelola
-        $userCount = $usersModel->countAllResults();
-        $prestasiCount = $prestasiModel->countAllResults();
+        $userCount = $this->userModel->countAllResults();
+        $prestasiCount = $this->prestasiModel->countAllResults();
 
         // Kirim data ke view
-        echo view('admin/dashboard_admin', [
+        return view('admin/dashboard_admin', [
             'user' => $user,
             'userCount' => $userCount,
             'prestasiCount' => $prestasiCount

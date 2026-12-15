@@ -21,7 +21,7 @@ $sertifikatCount = is_array($sertifikatCountValue)
 
         <!-- Welcome -->
         <section class="pm-welcome pm-reveal">
-            <h2>Selamat datang, <?= esc($user['nama'] ?? 'Mahasiswa') ?>!</h2>
+            <h2>Selamat datang, <?= esc(($user['nama'] ?? '') ?: 'Mahasiswa') ?>!</h2>
             <p>Pantau prestasi dan sertifikat yang kamu miliki di Presma UBSI.</p>
         </section>
 

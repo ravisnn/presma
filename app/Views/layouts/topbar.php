@@ -1,6 +1,6 @@
 <?php
 $pageSub = $pageSub ?? '';
-$userName = $user['nama'] ?? 'Pengguna';
+$userName = ($user['nama'] ?? '') ?: 'Pengguna';
 $userRole = $user['role'] ?? '';
 ?>
 <!-- Topbar -->

@@ -9,7 +9,7 @@
 
         <!-- Welcome -->
         <section class="pm-welcome pm-reveal">
-            <h2>Selamat datang, <?= esc(isset($user['nama']) ? $user['nama'] : (session()->get('nama') ?: 'Admin')) ?>!</h2>
+            <h2>Selamat datang, <?= esc(($user['nama'] ?? '') ?: (session()->get('nama') ?: 'Admin')) ?>!</h2>
             <p>Kelola data prestasi dan pengguna mahasiswa UBSI dari satu tempat.</p>
         </section>
 
