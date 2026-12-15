@@ -4,13 +4,13 @@ $activeSide = 'report';
 $pageSub = 'Kirim masukan untuk presma';
 $user = isset($user) && is_array($user) ? $user : [];
 ?>
-<?php include('Template/head.php'); ?>
+<?php include(APPPATH . 'Views/layouts/head.php'); ?>
 
 <body>
-<?php include('Template/sidebar_mahasiswa.php'); ?>
+<?php include(APPPATH . 'Views/layouts/sidebar_mahasiswa.php'); ?>
 
 <div class="pm-app">
-    <?php include('Template/topbar.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
 
     <section class="pm-card" aria-labelledby="report-heading">
         <div class="pm-card__head">

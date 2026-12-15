@@ -1,10 +1,10 @@
 <?php $pageTitle = 'Presma UBSI - Prestasi Mahasiswa';
 $activeNav = 'home'; ?>
-<?php include('Template/head.php'); ?>
+<?php include(APPPATH . 'Views/layouts/head.php'); ?>
 
 <body class="pm-page pm-landing">
 
-    <?php include('Template/navbar.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/navbar.php'); ?>
 
     <!-- Hero -->
     <header class="pm-hero">
@@ -176,7 +176,7 @@ $activeNav = 'home'; ?>
         </div>
     </section>
 
-    <?php include('Template/footer.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/footer.php'); ?>
 
     <script>
         (function() {

@@ -1,9 +1,9 @@
 <?php $pageTitle = 'Presma UBSI - ' . ($prestasi['judul'] ?? 'Artikel'); $activeNav = 'prestasi'; ?>
-<?php include('Template/head.php'); ?>
+<?php include(APPPATH . 'Views/layouts/head.php'); ?>
 
 <body class="pm-page">
 
-    <?php include('Template/navbar.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/navbar.php'); ?>
 
     <main class="pm-container pm-blog-main">
         <a href="<?= site_url('prestasi') ?>" class="pm-back">
@@ -73,7 +73,7 @@
         </article>
     </main>
 
-    <?php include('Template/footer.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/footer.php'); ?>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
     <script>

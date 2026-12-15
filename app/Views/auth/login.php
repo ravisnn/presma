@@ -1,5 +1,5 @@
 <?php $pageTitle = 'Presma UBSI - Login'; ?>
-<?php include('Template/head.php'); ?>
+<?php include(APPPATH . 'Views/layouts/head.php'); ?>
 
 <body>
     <div class="pm-auth">

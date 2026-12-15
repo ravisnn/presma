@@ -9,7 +9,7 @@ class ForgotPasswordController extends Controller
 {
     public function index()
     {
-        return view('forgot_password');
+        return view('auth/forgot_password');
     }
 
     public function sendResetLink()
@@ -75,7 +75,7 @@ class ForgotPasswordController extends Controller
             return redirect()->to('/login')->with('error', 'Invalid or expired reset token.');
         }
 
-        return view('reset_password', ['token' => $token]);
+        return view('auth/reset_password', ['token' => $token]);
     }
 
     public function updatePassword()

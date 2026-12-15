@@ -32,7 +32,7 @@ class Index extends BaseController
         $kategoriCount = (int) $db->table('prestasi')->select('COUNT(DISTINCT kategori) as jml')->get()->getRow()->jml;
         $kampusCount = (int) $db->table('prestasi')->select('COUNT(DISTINCT kampus) as jml')->get()->getRow()->jml;
 
-        return view('index', [
+        return view('home/index', [
             'prestasiCount' => $prestasiCount,
             'mahasiswaCount' => $mahasiswaCount,
             'kategoriCount' => $kategoriCount,
@@ -42,7 +42,7 @@ class Index extends BaseController
 
     public function contact()
     {
-        return view('contact');
+        return view('home/contact');
     }
 
     public function prestasi()
@@ -67,7 +67,7 @@ class Index extends BaseController
             $prestasi = $this->prestasiModel->paginate($perPage, 'prestasi', $currentPage);
         }
 
-        return view('prestasi', [
+        return view('home/prestasi', [
             'prestasi' => $prestasi,
             'pager' => $this->prestasiModel->pager,
             'keyword' => $keyword,
@@ -79,7 +79,7 @@ class Index extends BaseController
     public function login()
     {
         helper(['form']);
-        return view('login', [
+        return view('auth/login', [
             'validation' => \Config\Services::validation()
         ]);
     }
@@ -150,7 +150,7 @@ class Index extends BaseController
         $prestasiCount = $prestasiModel->countAllResults();
 
         // Kirim data ke view
-        echo view('dashboard_admin', [
+        echo view('admin/dashboard_admin', [
             'user' => $user,
             'userCount' => $userCount,
             'prestasiCount' => $prestasiCount
@@ -184,7 +184,7 @@ class Index extends BaseController
         $sertifikatCount = count(array_filter($sertifikatList));
 
         // Mengirim data ke views
-        echo view('dashboard_mahasiswa', [
+        echo view('mahasiswa/dashboard_mahasiswa', [
             'user' => $user,
             'prestasiCount' => $prestasiCount,
             'sertifikatCount' => $sertifikatCount,
@@ -209,7 +209,7 @@ class Index extends BaseController
             return redirect()->to('/login');
         }
 
-        echo view('form', ['user' => $user]);
+        echo view('admin/form', ['user' => $user]);
     }
     public function submit()
     {
@@ -578,7 +578,7 @@ class Index extends BaseController
         $prestasiModel = new PrestasiModel();
 
         // Tampilkan view 'table' dengan data user dan prestasi
-        return view('table', [
+        return view('admin/table', [
             'user' => $user,
             'prestasi' => $prestasi,
             'pager' => $pager,
@@ -701,7 +701,7 @@ class Index extends BaseController
         $prestasiModel = new PrestasiModel();
 
         $data['prestasi'] = $prestasiModel->find($id);
-        return view('blog', $data);
+        return view('home/blog', $data);
     }
 
     public function form_admin()
@@ -722,7 +722,7 @@ class Index extends BaseController
             return redirect()->to('/login');
         }
 
-        echo view('form_admin', ['user' => $user]);
+        echo view('admin/form_admin', ['user' => $user]);
     }
     
     public function form_submit_admin()
@@ -892,7 +892,7 @@ class Index extends BaseController
         $pager = $usersModel->pager;
 
         // Tampilkan view 'table_admin' dengan data user, admin, pager, dan keyword
-        return view('table_admin', [
+        return view('admin/table_admin', [
             'user' => $user,
             'admins' => $admins,
             'pager' => $pager,
@@ -1135,7 +1135,7 @@ class Index extends BaseController
         $sertifikatList = explode(',', $user['sertifikat']);
         $sertifikatCount = count(array_filter($sertifikatList));
     
-        echo view('cek_prestasi', [
+        echo view('mahasiswa/cek_prestasi', [
             'user' => $user,
             'sertifikatFiles' => $sertifikatFiles,
             'prestasiCount' => $prestasiCount,
@@ -1164,7 +1164,7 @@ class Index extends BaseController
             return redirect()->to('/login');
         }
 
-        echo view('report', ['user' => $user]);
+        echo view('mahasiswa/report', ['user' => $user]);
     }
 
     public function report_submit()

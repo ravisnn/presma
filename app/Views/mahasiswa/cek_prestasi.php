@@ -23,13 +23,13 @@ $sertifikatCount = is_array($sertifikatCountValue)
     ? count($sertifikatCountValue)
     : (int) $sertifikatCountValue;
 ?>
-<?php include('Template/head.php'); ?>
+<?php include(APPPATH . 'Views/layouts/head.php'); ?>
 
 <body>
-<?php include('Template/sidebar_mahasiswa.php'); ?>
+<?php include(APPPATH . 'Views/layouts/sidebar_mahasiswa.php'); ?>
 
 <div class="pm-app">
-    <?php include('Template/topbar.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
 
     <!-- Profile card -->
     <section class="pm-card" aria-labelledby="profil-heading">

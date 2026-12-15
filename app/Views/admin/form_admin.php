@@ -1,26 +1,74 @@
-<?php $pageTitle = 'Presma UBSI - Form Prestasi'; $activeSide = 'form'; $pageSub = 'Input data prestasi mahasiswa baru'; ?>
-<?php include('Template/head.php'); ?>
+<?php $pageTitle = 'Presma UBSI - Form Admin'; $activeSide = 'form_admin'; $pageSub = 'Input akun pengguna baru'; ?>
+<?php include(APPPATH . 'Views/layouts/head.php'); ?>
 
 <body>
-    <?php include('Template/sidebar.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/sidebar.php'); ?>
 
     <div class="pm-app">
-        <?php include('Template/topbar.php'); ?>
+        <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
 
         <div class="pm-card pm-card--pad pm-reveal">
-            <form action="<?= base_url('form_submit') ?>" method="post" enctype="multipart/form-data">
+            <form action="<?= base_url('form_submit_admin') ?>" method="post" enctype="multipart/form-data">
                 <div class="pm-form-grid pm-form-grid--2">
+                    <div class="pm-field">
+                        <label class="pm-label" for="username">Username <span class="pm-required" aria-label="Wajib diisi">*</span></label>
+                        <input class="pm-input" type="text" name="username" id="username"
+                            value="<?= old('username') ?>" autocomplete="username"
+                            placeholder="Username akun">
+                        <?php if (isset(session('errors')['username'])): ?>
+                            <span class="pm-error"><?= session('errors')['username'] ?></span>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="pm-field">
+                        <label class="pm-label" for="password">Password <span class="pm-required" aria-label="Wajib diisi">*</span></label>
+                        <div style="position:relative">
+                            <input class="pm-input" type="password" name="password" id="password"
+                                value="<?= old('password') ?>" autocomplete="new-password"
+                                placeholder="Password akun" style="padding-right:2.75rem"
+                                aria-describedby="password-error">
+                            <button type="button" onclick="togglePassword()" aria-label="Tampilkan password"
+                                style="position:absolute;top:0;right:0;height:100%;padding:0 .9rem;background:none;border:0;color:#64748B;cursor:pointer">
+                                <i class="fas fa-eye-slash" id="eyeIcon" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <?php if (isset(session('errors')['password'])): ?>
+                            <span id="password-error" class="pm-error"><?= session('errors')['password'] ?></span>
+                        <?php endif; ?>
+                    </div>
+
                     <div class="pm-field">
                         <label class="pm-label" for="nama">Nama <span class="pm-required" aria-label="Wajib diisi">*</span></label>
                         <input class="pm-input" type="text" name="nama" id="nama"
-                            value="<?= old('nama') ?>" placeholder="Nama lengkap mahasiswa">
+                            value="<?= old('nama') ?>" placeholder="Nama lengkap">
                         <?php if (isset(session('errors')['nama'])): ?>
                             <span class="pm-error"><?= session('errors')['nama'] ?></span>
                         <?php endif; ?>
                     </div>
 
                     <div class="pm-field">
-                        <label class="pm-label" for="nim">NIM <span class="pm-required" aria-label="Wajib diisi">*</span></label>
+                        <label class="pm-label" for="email">Email <span class="pm-required" aria-label="Wajib diisi">*</span></label>
+                        <input class="pm-input" type="text" name="email" id="email"
+                            value="<?= old('email') ?>" placeholder="nama@email.com">
+                        <?php if (isset(session('errors')['email'])): ?>
+                            <span class="pm-error"><?= session('errors')['email'] ?></span>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="pm-field">
+                        <label class="pm-label" for="role">Role <span class="pm-required" aria-label="Wajib diisi">*</span></label>
+                        <select class="pm-select pm-input" name="role" id="role">
+                            <option value="" disabled selected>Pilih Role</option>
+                            <option value="Admin" <?= old('role') == 'Admin' ? 'selected' : '' ?>>Admin</option>
+                            <option value="Mahasiswa" <?= old('role') == 'Mahasiswa' ? 'selected' : '' ?>>Mahasiswa</option>
+                        </select>
+                        <?php if (isset(session('errors')['role'])): ?>
+                            <span class="pm-error"><?= session('errors')['role'] ?></span>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="pm-field">
+                        <label class="pm-label" for="nim">NIM <span class="pm-optional">(Opsional)</span></label>
                         <input class="pm-input" type="number" name="nim" id="nim"
                             value="<?= old('nim') ?>" placeholder="Nomor induk mahasiswa">
                         <?php if (isset(session('errors')['nim'])): ?>
@@ -29,7 +77,16 @@
                     </div>
 
                     <div class="pm-field">
-                        <label class="pm-label" for="prodi">Program Studi <span class="pm-required" aria-label="Wajib diisi">*</span></label>
+                        <label class="pm-label" for="telp">Nomor Telepon <span class="pm-optional">(Opsional)</span></label>
+                        <input class="pm-input" type="number" name="telp" id="telp"
+                            value="<?= old('telp') ?>" placeholder="08xxxxxxxxxx">
+                        <?php if (isset(session('errors')['telp'])): ?>
+                            <span class="pm-error"><?= session('errors')['telp'] ?></span>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="pm-field">
+                        <label class="pm-label" for="prodi">Program Studi <span class="pm-optional">(Opsional)</span></label>
                         <select class="pm-select pm-input" name="prodi" id="prodi">
                             <option value="" disabled selected>Pilih program studi</option>
 
@@ -88,7 +145,7 @@
                     </div>
 
                     <div class="pm-field">
-                        <label class="pm-label" for="kampus">Kampus <span class="pm-required" aria-label="Wajib diisi">*</span></label>
+                        <label class="pm-label" for="kampus">Kampus <span class="pm-optional">(Opsional)</span></label>
                         <select class="pm-select pm-input" name="kampus" id="kampus">
                             <option value="" disabled selected>Pilih kampus</option>
                             <option value="UBSI KRAMAT 98" <?= (old('kampus') == 'UBSI KRAMAT 98') ? 'selected' : '' ?>>UBSI KRAMAT 98</option>
@@ -129,92 +186,17 @@
                     </div>
 
                     <div class="pm-field">
-                        <label class="pm-label" for="prestasi">Prestasi <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                        <input class="pm-input" type="text" name="prestasi" id="prestasi"
-                            value="<?= old('prestasi') ?>" placeholder="Contoh: Juara 1 Coding Competition">
-                        <?php if (isset(session('errors')['prestasi'])): ?>
-                            <span class="pm-error"><?= session('errors')['prestasi'] ?></span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="pm-field">
-                        <label class="pm-label" for="kegiatan">Kegiatan <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                        <input class="pm-input" type="text" name="kegiatan" id="kegiatan"
-                            value="<?= old('kegiatan') ?>" placeholder="Nama kegiatan / kompetisi">
-                        <?php if (isset(session('errors')['kegiatan'])): ?>
-                            <span class="pm-error"><?= session('errors')['kegiatan'] ?></span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="pm-field">
-                        <label class="pm-label" for="tahun">Tahun <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                        <input class="pm-input" type="number" name="tahun" id="tahun"
-                            value="<?= old('tahun') ?>" placeholder="Tahun kegiatan" min="1990" max="2100">
-                        <?php if (isset(session('errors')['tahun'])): ?>
-                            <span class="pm-error"><?= session('errors')['tahun'] ?></span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="pm-field">
-                        <label class="pm-label" for="kategori">Kategori <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                        <select class="pm-select pm-input" name="kategori" id="kategori">
-                            <option value="" disabled selected>Pilih kategori</option>
-                            <option value="Olahraga" <?= (old('kategori') == 'Olahraga') ? 'selected' : '' ?>>Olahraga
-                            </option>
-                            <option value="Akademik" <?= (old('kategori') == 'Akademik') ? 'selected' : '' ?>>Akademik
-                            </option>
-                            <option value="Seni" <?= (old('kategori') == 'Seni') ? 'selected' : '' ?>>Seni</option>
-                        </select>
-                        <?php if (isset(session('errors')['kategori'])): ?>
-                            <span class="pm-error"><?= session('errors')['kategori'] ?></span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="pm-field">
-                        <label class="pm-label" for="tingkat">Tingkat <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                        <select class="pm-select pm-input" name="tingkat" id="tingkat">
-                            <option value="" disabled selected>Pilih tingkat</option>
-                            <option value="Lokal" <?= (old('tingkat') == 'Lokal') ? 'selected' : '' ?>>Lokal</option>
-                            <option value="Nasional" <?= (old('tingkat') == 'Nasional') ? 'selected' : '' ?>>Nasional
-                            </option>
-                            <option value="Internasional" <?= (old('tingkat') == 'Internasional') ? 'selected' : '' ?>>
-                                Internasional</option>
-                        </select>
-                        <?php if (isset(session('errors')['tingkat'])): ?>
-                            <span class="pm-error"><?= session('errors')['tingkat'] ?></span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="pm-field">
-                        <label class="pm-label" for="judul">Judul Artikel <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                        <input class="pm-input" type="text" name="judul" id="judul"
-                            value="<?= old('judul') ?>" placeholder="Judul artikel prestasi">
-                        <?php if (isset(session('errors')['judul'])): ?>
-                            <span class="pm-error"><?= session('errors')['judul'] ?></span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="pm-field">
-                        <label class="pm-label" for="isi">Isi Artikel <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                        <textarea class="pm-textarea" name="isi" id="isi"
-                            placeholder="Ceritakan detail prestasi..."><?= old('isi') ?></textarea>
-                        <?php if (isset(session('errors')['isi'])): ?>
-                            <span class="pm-error"><?= session('errors')['isi'] ?></span>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="pm-field">
-                        <label class="pm-label" for="gambar">Gambar <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                        <input class="pm-input" type="file" name="gambar" id="gambar" accept="image/*">
-                        <span class="pm-form-hint">Format: JPG/PNG. Kosongkan jika tidak ada gambar.</span>
-                        <?php if (isset(session('errors')['gambar'])): ?>
-                            <span class="pm-error"><?= session('errors')['gambar'] ?></span>
+                        <label class="pm-label" for="sertifikat">Sertifikat <span class="pm-optional">(Opsional)</span></label>
+                        <input class="pm-input" type="file" name="sertifikat[]" id="sertifikat" multiple accept="application/pdf,image/*">
+                        <span class="pm-form-hint">Boleh pilih lebih dari satu file.</span>
+                        <?php if (isset(session('errors')['sertifikat'])): ?>
+                            <span class="pm-error"><?= session('errors')['sertifikat'] ?></span>
                         <?php endif; ?>
                     </div>
 
                     <div class="pm-field" style="grid-column:1/-1;display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem">
                         <button id="submitBtn" type="submit" class="pm-btn pm-btn--primary">
-                            <i class="fas fa-plus" aria-hidden="true"></i> Tambah Data
+                            <i class="fas fa-user-plus" aria-hidden="true"></i> Tambah Data
                         </button>
                         <button id="cancelBtn" type="button" class="pm-btn pm-btn--danger">
                             <i class="fas fa-xmark" aria-hidden="true"></i> Batal
@@ -242,28 +224,27 @@
         <?php endif; ?>
 
         function clearInputs() {
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
             document.getElementById("nama").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("role").value = "";
             document.getElementById("nim").value = "";
+            document.getElementById("telp").value = "";
             document.getElementById("prodi").value = "";
             document.getElementById("kampus").value = "";
-            document.getElementById("prestasi").value = "";
-            document.getElementById("kegiatan").value = "";
-            document.getElementById("tahun").value = "";
-            document.getElementById("kategori").value = "";
-            document.getElementById("tingkat").value = "";
-            document.getElementById("judul").value = "";
-            document.getElementById("isi").value = "";
-
-            var fileInput = document.getElementById("gambar");
-            var newFileInput = document.createElement("input");
-            newFileInput.type = "file";
-            newFileInput.name = fileInput.name;
-            newFileInput.id = fileInput.id;
-            newFileInput.className = fileInput.className;
-            fileInput.parentNode.replaceChild(newFileInput, fileInput);
+            document.getElementById("sertifikat").value = "";
         }
 
         document.getElementById("cancelBtn").addEventListener("click", clearInputs);
+
+        function togglePassword() {
+            var passwordField = document.getElementById('password');
+            var eyeIcon = document.getElementById('eyeIcon');
+            var show = passwordField.type === 'password';
+            passwordField.type = show ? 'text' : 'password';
+            eyeIcon.className = show ? 'fas fa-eye' : 'fas fa-eye-slash';
+        }
     </script>
 </body>
 

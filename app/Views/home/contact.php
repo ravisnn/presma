@@ -2,10 +2,10 @@
 $pageTitle = 'Presma UBSI - Kontak';
 $activeNav = 'kontak';
 ?>
-<?php include('Template/head.php'); ?>
+<?php include(APPPATH . 'Views/layouts/head.php'); ?>
 
 <body class="pm-page contact-page">
-    <?php include('Template/navbar.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/navbar.php'); ?>
 
     <main class="contact-main">
         <header class="contact-heading">
@@ -58,7 +58,7 @@ $activeNav = 'kontak';
         </section>
     </main>
 
-    <?php include('Template/footer.php'); ?>
+    <?php include(APPPATH . 'Views/layouts/footer.php'); ?>
 </body>
 
 </html>
