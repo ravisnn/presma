@@ -1,11 +1,11 @@
 <?php $pageTitle = 'Presma UBSI - Dashboard Admin'; $activeSide = 'dashboard'; ?>
-<?php include(APPPATH . 'Views/layouts/head.php'); ?>
+<?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body>
-    <?php include(APPPATH . 'Views/layouts/sidebar_admin.php'); ?>
+    <?php include(APPPATH . 'Views/Layouts/sidebar_admin.php'); ?>
 
     <div class="pm-app">
-        <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
+        <?php include(APPPATH . 'Views/Layouts/topbar.php'); ?>
 
         <!-- Welcome -->
         <section class="pm-welcome pm-reveal">

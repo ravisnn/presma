@@ -44,7 +44,7 @@ class DashboardController extends BaseController
         $sertifikatCount = count(array_filter($sertifikatList));
 
         // Mengirim data ke views
-        echo view('mahasiswa/dashboard_mahasiswa', [
+        echo view('Mahasiswa/dashboard_mahasiswa', [
             'user' => $user,
             'prestasiCount' => $prestasiCount,
             'sertifikatCount' => $sertifikatCount,
@@ -164,7 +164,7 @@ class DashboardController extends BaseController
         $sertifikatList = explode(',', $user['sertifikat']);
         $sertifikatCount = count(array_filter($sertifikatList));
     
-        echo view('mahasiswa/cek_prestasi', [
+        echo view('Mahasiswa/cek_prestasi', [
             'user' => $user,
             'sertifikatFiles' => $sertifikatFiles,
             'prestasiCount' => $prestasiCount,

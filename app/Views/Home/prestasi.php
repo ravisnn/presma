@@ -7,11 +7,11 @@ $currentPage = isset($currentPage) && is_numeric($currentPage) ? (int) $currentP
 $perPage = isset($perPage) && is_numeric($perPage) ? (int) $perPage : 5;
 $pager = $pager ?? null;
 ?>
-<?php include(APPPATH . 'Views/layouts/head.php'); ?>
+<?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body class="pm-page pm-page--prestasi">
 
-    <?php include(APPPATH . 'Views/layouts/navbar.php'); ?>
+    <?php include(APPPATH . 'Views/Layouts/navbar.php'); ?>
 
     <main class="pm-container">
         <!-- Page head -->
@@ -101,7 +101,7 @@ $pager = $pager ?? null;
         </div>
     </main>
 
-    <?php include(APPPATH . 'Views/layouts/footer.php'); ?>
+    <?php include(APPPATH . 'Views/Layouts/footer.php'); ?>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
     <script>

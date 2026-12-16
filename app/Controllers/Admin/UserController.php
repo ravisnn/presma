@@ -35,7 +35,7 @@ class UserController extends BaseController
             return redirect()->to('/login');
         }
 
-        echo view('admin/form_admin', ['user' => $user]);
+        echo view('Admin/form_admin', ['user' => $user]);
     }
 
     public function form_submit_admin()
@@ -205,7 +205,7 @@ class UserController extends BaseController
         $pager = $usersModel->pager;
 
         // Tampilkan view 'table_admin' dengan data user, admin, pager, dan keyword
-        return view('admin/table_admin', [
+        return view('Admin/table_admin', [
             'user' => $user,
             'admins' => $admins,
             'pager' => $pager,

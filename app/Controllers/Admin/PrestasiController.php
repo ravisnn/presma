@@ -35,7 +35,7 @@ class PrestasiController extends BaseController
             return redirect()->to('/login');
         }
 
-        echo view('admin/form_prestasi', ['user' => $user]);
+        echo view('Admin/form_prestasi', ['user' => $user]);
     }
 
     public function submit()
@@ -406,7 +406,7 @@ class PrestasiController extends BaseController
         $prestasiModel = new PrestasiModel();
 
         // Tampilkan view 'table' dengan data user dan prestasi
-        return view('admin/table_prestasi', [
+        return view('Admin/table_prestasi', [
             'user' => $user,
             'prestasi' => $prestasi,
             'pager' => $pager,

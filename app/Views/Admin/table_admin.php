@@ -9,13 +9,13 @@ $currentPage = isset($currentPage) && is_numeric($currentPage) ? (int) $currentP
 $perPage = isset($perPage) && is_numeric($perPage) ? (int) $perPage : 3;
 $pager = $pager ?? null;
 ?>
-<?php include(APPPATH . 'Views/layouts/head.php'); ?>
+<?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body>
-<?php include(APPPATH . 'Views/layouts/sidebar_admin.php'); ?>
+<?php include(APPPATH . 'Views/Layouts/sidebar_admin.php'); ?>
 
 <div class="pm-app">
-    <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
+    <?php include(APPPATH . 'Views/Layouts/topbar.php'); ?>
 
     <!-- Toolbar -->
     <div class="pm-toolbar">

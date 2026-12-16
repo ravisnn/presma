@@ -26,7 +26,7 @@ class ReportController extends BaseController
             return redirect()->to('/login');
         }
 
-        echo view('mahasiswa/report', ['user' => $user]);
+        echo view('Mahasiswa/report', ['user' => $user]);
     }
 
     public function report_submit()
@@ -64,11 +64,25 @@ class ReportController extends BaseController
             $mailer->setTo($emailConfig->SMTPUser);
             $mailer->setReplyTo($user['email'], $user['nama'] ?? '');
             $mailer->setSubject('Laporan Presma UBSI - ' . $jenis);
-            $mailer->setMailType('text');
+            $mailer->setMailType('html');
+            $mailer->setAltMessage(
+                "Laporan {$jenis}\n\n"
+                . "Dari: {$user['nama']} ({$user['email']})\n"
+                . 'NIM: ' . ($user['nim'] ?? '-') . "\n\n"
+                . "Pesan:\n{$pesan}\n\n"
+                . "Presma UBSI"
+            );
             $mailer->setMessage(
-                "Jenis: {$jenis}\n"
-                . "Dari: {$user['nama']} ({$user['email']})\n\n"
-                . "Pesan:\n{$pesan}"
+                view('Emails/layout', [
+                    'title'     => 'Laporan ' . $jenis,
+                    'preheader' => "Laporan {$jenis} dari " . ($user['nama'] ?? ''),
+                    'content'   => view('Emails/report', [
+                        'jenis'   => $jenis,
+                        'user'    => $user,
+                        'pesan'   => $pesan,
+                        'tanggal' => date('d M Y H:i'),
+                    ]),
+                ])
             );
 
             if ($mailer->send()) {

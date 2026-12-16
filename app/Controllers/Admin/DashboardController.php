@@ -40,7 +40,7 @@ class DashboardController extends BaseController
         $prestasiCount = $this->prestasiModel->countAllResults();
 
         // Kirim data ke view
-        return view('admin/dashboard_admin', [
+        return view('Admin/dashboard_admin', [
             'user' => $user,
             'userCount' => $userCount,
             'prestasiCount' => $prestasiCount

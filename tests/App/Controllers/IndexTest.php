@@ -2,6 +2,7 @@
 
 namespace App\Tests\Controllers;
 
+use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\FeatureTestTrait;
 
@@ -53,6 +54,14 @@ class IndexTest extends CIUnitTestCase
 
         $result->assertStatus(200);
         $result->assertSee('Presma');
+    }
+
+    /** @test */
+    public function legacy_index_index_url_is_removed()
+    {
+        $this->expectException(PageNotFoundException::class);
+
+        $this->get('/index/index');
     }
 
     /** @test */

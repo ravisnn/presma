@@ -16,7 +16,7 @@ class ForgotPasswordController extends BaseController
 
     public function index()
     {
-        return view('auth/forgot_password');
+        return view('Auth/forgot_password');
     }
 
     public function sendResetLink()
@@ -49,10 +49,25 @@ class ForgotPasswordController extends BaseController
             $mailer = service('email');
             $mailer->setFrom($emailConfig->fromEmail, $emailConfig->fromName ?: 'Presma UBSI');
             $mailer->setTo($email);
-            $mailer->setSubject('Reset Password - Presma UBSI');
+            $mailer->setMailType('html');
+            $mailer->setSubject('[Presma UBSI] Atur Ulang Kata Sandi');
+            $mailer->setAltMessage(
+                "Halo {$user['nama']},\n\n"
+                . "Kami menerima permintaan untuk mengatur ulang kata sandi akun Anda.\n"
+                . "Buka tautan berikut:\n{$resetUrl}\n\n"
+                . "Tautan ini hanya dapat digunakan satu kali. Jika Anda tidak merasa melakukan\n"
+                . "permintaan ini, abaikan email ini.\n\n"
+                . "Presma UBSI"
+            );
             $mailer->setMessage(
-                'Klik tautan berikut untuk mengatur ulang password Anda:<br><br>'
-                . '<a href="' . esc($resetUrl) . '">Atur Ulang Password</a>'
+                view('Emails/layout', [
+                    'title'     => 'Atur Ulang Kata Sandi',
+                    'preheader' => 'Atur ulang kata sandi akun Presma UBSI Anda',
+                    'content'   => view('Emails/reset_password', [
+                        'resetUrl' => $resetUrl,
+                        'nama'     => $user['nama'] ?? '',
+                    ]),
+                ])
             );
 
             if ($mailer->send()) {
@@ -80,7 +95,7 @@ class ForgotPasswordController extends BaseController
             return redirect()->to('/login')->with('error', 'Invalid or expired reset token.');
         }
 
-        return view('auth/reset_password', ['token' => $token]);
+        return view('Auth/reset_password', ['token' => $token]);
     }
 
     public function updatePassword()

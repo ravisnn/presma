@@ -20,7 +20,7 @@ class LoginController extends BaseController
     public function login()
     {
         helper(['form']);
-        return view('auth/login', [
+        return view('Auth/login', [
             'validation' => \Config\Services::validation()
         ]);
     }

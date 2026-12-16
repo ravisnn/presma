@@ -31,7 +31,7 @@ class HomeController extends BaseController
         $kategoriCount = (int) $db->table('prestasi')->select('COUNT(DISTINCT kategori) as jml')->get()->getRow()->jml;
         $kampusCount = (int) $db->table('prestasi')->select('COUNT(DISTINCT kampus) as jml')->get()->getRow()->jml;
 
-        return view('home/index', [
+        return view('Home/index', [
             'prestasiCount' => $prestasiCount,
             'mahasiswaCount' => $mahasiswaCount,
             'kategoriCount' => $kategoriCount,
@@ -41,7 +41,7 @@ class HomeController extends BaseController
 
     public function contact()
     {
-        return view('home/contact');
+        return view('Home/contact');
     }
 
     public function prestasi()
@@ -66,7 +66,7 @@ class HomeController extends BaseController
             $prestasi = $this->prestasiModel->paginate($perPage, 'prestasi', $currentPage);
         }
 
-        return view('home/prestasi', [
+        return view('Home/prestasi', [
             'prestasi' => $prestasi,
             'pager' => $this->prestasiModel->pager,
             'keyword' => $keyword,
@@ -80,6 +80,6 @@ class HomeController extends BaseController
         $prestasiModel = new PrestasiModel();
 
         $data['prestasi'] = $prestasiModel->find($id);
-        return view('home/blog', $data);
+        return view('Home/blog', $data);
     }
 }

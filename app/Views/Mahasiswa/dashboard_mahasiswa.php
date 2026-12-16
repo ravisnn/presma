@@ -11,13 +11,13 @@ $sertifikatCount = is_array($sertifikatCountValue)
     ? count($sertifikatCountValue)
     : (is_numeric($sertifikatCountValue) ? (int) $sertifikatCountValue : 0);
 ?>
-<?php include(APPPATH . 'Views/layouts/head.php'); ?>
+<?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body>
-    <?php include(APPPATH . 'Views/layouts/sidebar_mahasiswa.php'); ?>
+    <?php include(APPPATH . 'Views/Layouts/sidebar_mahasiswa.php'); ?>
 
     <div class="pm-app">
-        <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
+        <?php include(APPPATH . 'Views/Layouts/topbar.php'); ?>
 
         <!-- Welcome -->
         <section class="pm-welcome pm-reveal">

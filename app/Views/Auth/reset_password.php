@@ -2,7 +2,7 @@
 $pageTitle = 'Presma UBSI - Reset Password';
 $token = isset($token) && is_string($token) ? $token : '';
 ?>
-<?php include(APPPATH . 'Views/layouts/head.php'); ?>
+<?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body>
     <div class="pm-auth">

@@ -1,11 +1,11 @@
 <?php $pageTitle = 'Presma UBSI - Form Prestasi'; $activeSide = 'form'; $pageSub = 'Input data prestasi mahasiswa baru'; ?>
-<?php include(APPPATH . 'Views/layouts/head.php'); ?>
+<?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body>
-    <?php include(APPPATH . 'Views/layouts/sidebar_admin.php'); ?>
+    <?php include(APPPATH . 'Views/Layouts/sidebar_admin.php'); ?>
 
     <div class="pm-app">
-        <?php include(APPPATH . 'Views/layouts/topbar.php'); ?>
+        <?php include(APPPATH . 'Views/Layouts/topbar.php'); ?>
 
         <div class="pm-card pm-card--pad pm-reveal">
             <form action="<?= base_url('form_submit') ?>" method="post" enctype="multipart/form-data">
