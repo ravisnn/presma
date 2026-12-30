@@ -1,7 +1,21 @@
-# Presma UBSI
+<p align="center">
+  <img src="public/assets/Img/BSI.png" alt="Logo Presma UBSI" width="140" />
+</p>
 
-Aplikasi web **Presma** (Prestasi Mahasiswa) berbasis **CodeIgniter 4** untuk mengelola dan menampilkan data prestasi mahasiswa. Aplikasi ini memiliki halaman publik, panel admin, dan panel mahasiswa.
+<h1 align="center">Presma UBSI</h1>
 
+<p align="center">
+  Aplikasi web <b>Prestasi Mahasiswa</b> berbasis CodeIgniter 4 untuk mengelola, memverifikasi, dan menampilkan data prestasi mahasiswa.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.2+" />
+  <img src="https://img.shields.io/badge/CodeIgniter-4.7-EF4223?logo=codeigniter&logoColor=white" alt="CodeIgniter 4" />
+  <img src="https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License" />
+</p>
+
+---
 ## Fitur Utama
 
 - **Publik**: halaman beranda, daftar/detail prestasi, dan kontak.
@@ -21,53 +35,53 @@ Aplikasi web **Presma** (Prestasi Mahasiswa) berbasis **CodeIgniter 4** untuk me
 
 ```text
 presma/
-├── app/
-│   ├── Config/
-│   │   ├── App.php              # Konfigurasi utama aplikasi (baseURL, dll.)
-│   │   ├── Database.php         # Konfigurasi koneksi database
-│   │   ├── Filters.php          # Registrasi filter (auth, alreadyLoggedIn, dll.)
-│   │   └── Routes.php           # Definisi route aplikasi
-│   ├── Controllers/
-│   │   ├── Admin/
-│   │   │   ├── DashboardController.php   # Dashboard & update data admin
-│   │   │   ├── PrestasiController.php    # CRUD prestasi
-│   │   │   └── UserController.php        # CRUD akun admin/user
-│   │   ├── Auth/
-│   │   │   ├── LoginController.php       # Login/logout
-│   │   │   └── ForgotPasswordController.php # Lupa/reset password
-│   │   ├── Mahasiswa/
-│   │   │   ├── DashboardController.php   # Dashboard mahasiswa & cek prestasi
-│   │   │   └── ReportController.php      # Laporan mahasiswa
-│   │   └── Public/
-│   │       └── HomeController.php        # Halaman publik (index/prestasi/contact/blog)
-│   ├── Database/
-│   │   ├── Migrations/          # Migration (kosong, belum ada file migration)
-│   │   └── Seeds/               # Seeder (kosong)
-│   ├── Filters/
-│   │   ├── Auth.php             # Filter: wajib login
-│   │   └── AlreadyLoggedIn.php  # Filter: cegah akses login saat sudah login
-│   ├── Models/
-│   │   ├── PrestasiModel.php    # Model tabel `prestasi`
-│   │   └── UsersModel.php       # Model tabel `users`
-│   └── Views/
-│       ├── Admin/               # View admin
-│       ├── Auth/                # View login/forgot/reset password
-│       ├── Emails/              # Template email
-│       ├── Errors/              # Halaman error
-│       ├── Home/                # View halaman publik
-│       ├── Layouts/             # Layout/template
-│       ├── Mahasiswa/           # View mahasiswa
-│       └── Pagination/          # Template pagination
-├── public/
-│   ├── index.php                # Entry point aplikasi (document root)
-│   └── assets/                  # Asset publik (CSS/JS/img/upload)
-├── tests/                       # Unit/feature tests
-├── writable/                    # Cache, logs, session, uploads (harus writable)
-├── .env                         # Konfigurasi environment lokal (jangan di-commit)
-├── composer.json
-├── phpunit.xml.dist
-├── spark                        # CLI CodeIgniter
-└── README.md
+笏懌楳笏 app/
+笏・  笏懌楳笏 Config/
+笏・  笏・  笏懌楳笏 App.php              # Konfigurasi utama aplikasi (baseURL, dll.)
+笏・  笏・  笏懌楳笏 Database.php         # Konfigurasi koneksi database
+笏・  笏・  笏懌楳笏 Filters.php          # Registrasi filter (auth, alreadyLoggedIn, dll.)
+笏・  笏・  笏披楳笏 Routes.php           # Definisi route aplikasi
+笏・  笏懌楳笏 Controllers/
+笏・  笏・  笏懌楳笏 Admin/
+笏・  笏・  笏・  笏懌楳笏 DashboardController.php   # Dashboard & update data admin
+笏・  笏・  笏・  笏懌楳笏 PrestasiController.php    # CRUD prestasi
+笏・  笏・  笏・  笏披楳笏 UserController.php        # CRUD akun admin/user
+笏・  笏・  笏懌楳笏 Auth/
+笏・  笏・  笏・  笏懌楳笏 LoginController.php       # Login/logout
+笏・  笏・  笏・  笏披楳笏 ForgotPasswordController.php # Lupa/reset password
+笏・  笏・  笏懌楳笏 Mahasiswa/
+笏・  笏・  笏・  笏懌楳笏 DashboardController.php   # Dashboard mahasiswa & cek prestasi
+笏・  笏・  笏・  笏披楳笏 ReportController.php      # Laporan mahasiswa
+笏・  笏・  笏披楳笏 Public/
+笏・  笏・      笏披楳笏 HomeController.php        # Halaman publik (index/prestasi/contact/blog)
+笏・  笏懌楳笏 Database/
+笏・  笏・  笏懌楳笏 Migrations/          # Migration (kosong, belum ada file migration)
+笏・  笏・  笏披楳笏 Seeds/               # Seeder (kosong)
+笏・  笏懌楳笏 Filters/
+笏・  笏・  笏懌楳笏 Auth.php             # Filter: wajib login
+笏・  笏・  笏披楳笏 AlreadyLoggedIn.php  # Filter: cegah akses login saat sudah login
+笏・  笏懌楳笏 Models/
+笏・  笏・  笏懌楳笏 PrestasiModel.php    # Model tabel `prestasi`
+笏・  笏・  笏披楳笏 UsersModel.php       # Model tabel `users`
+笏・  笏披楳笏 Views/
+笏・      笏懌楳笏 Admin/               # View admin
+笏・      笏懌楳笏 Auth/                # View login/forgot/reset password
+笏・      笏懌楳笏 Emails/              # Template email
+笏・      笏懌楳笏 Errors/              # Halaman error
+笏・      笏懌楳笏 Home/                # View halaman publik
+笏・      笏懌楳笏 Layouts/             # Layout/template
+笏・      笏懌楳笏 Mahasiswa/           # View mahasiswa
+笏・      笏披楳笏 Pagination/          # Template pagination
+笏懌楳笏 public/
+笏・  笏懌楳笏 index.php                # Entry point aplikasi (document root)
+笏・  笏披楳笏 assets/                  # Asset publik (CSS/JS/img/upload)
+笏懌楳笏 tests/                       # Unit/feature tests
+笏懌楳笏 writable/                    # Cache, logs, session, uploads (harus writable)
+笏懌楳笏 .env                         # Konfigurasi environment lokal (jangan di-commit)
+笏懌楳笏 composer.json
+笏懌楳笏 phpunit.xml.dist
+笏懌楳笏 spark                        # CLI CodeIgniter
+笏披楳笏 README.md
 ```
 
 ## Prasyarat
