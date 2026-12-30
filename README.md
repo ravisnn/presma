@@ -40,30 +40,30 @@ presma/
 |   |   |-- App.php                      # Konfigurasi utama aplikasi (baseURL, dll.)
 |   |   |-- Database.php                 # Konfigurasi koneksi database
 |   |   |-- Filters.php                  # Registrasi filter (auth, alreadyLoggedIn, dll.)
-|   |   `-- Routes.php                   # Definisi route aplikasi
+|   |   |-- Routes.php                   # Definisi route aplikasi
 |   |-- Controllers/
 |   |   |-- Admin/
 |   |   |   |-- DashboardController.php  # Dashboard & update data admin
 |   |   |   |-- PrestasiController.php   # CRUD prestasi
-|   |   |   `-- UserController.php       # CRUD akun admin/user
+|   |   |   |-- UserController.php       # CRUD akun admin/user
 |   |   |-- Auth/
 |   |   |   |-- LoginController.php      # Login/logout
-|   |   |   `-- ForgotPasswordController.php # Lupa/reset password
+|   |   |   |-- ForgotPasswordController.php # Lupa/reset password
 |   |   |-- Mahasiswa/
 |   |   |   |-- DashboardController.php  # Dashboard mahasiswa & cek prestasi
-|   |   |   `-- ReportController.php     # Laporan mahasiswa
-|   |   `-- Public/
-|   |       `-- HomeController.php       # Halaman publik (index/prestasi/contact/blog)
+|   |   |   |-- ReportController.php     # Laporan mahasiswa
+|   |   |-- Public/
+|   |       |-- HomeController.php       # Halaman publik (index/prestasi/contact/blog)
 |   |-- Database/
 |   |   |-- Migrations/                  # Migration (kosong, belum ada file migration)
-|   |   `-- Seeds/                       # Seeder (kosong)
+|   |   |-- Seeds/                       # Seeder (kosong)
 |   |-- Filters/
 |   |   |-- Auth.php                     # Filter: wajib login
-|   |   `-- AlreadyLoggedIn.php          # Filter: cegah akses login saat sudah login
+|   |   |-- AlreadyLoggedIn.php          # Filter: cegah akses login saat sudah login
 |   |-- Models/
 |   |   |-- PrestasiModel.php            # Model tabel `prestasi`
-|   |   `-- UsersModel.php               # Model tabel `users`
-|   `-- Views/
+|   |   |-- UsersModel.php               # Model tabel `users`
+|   |-- Views/
 |       |-- Admin/                       # View admin
 |       |-- Auth/                        # View login/forgot/reset password
 |       |-- Emails/                      # Template email
@@ -71,17 +71,17 @@ presma/
 |       |-- Home/                        # View halaman publik
 |       |-- Layouts/                     # Layout/template
 |       |-- Mahasiswa/                   # View mahasiswa
-|       `-- Pagination/                  # Template pagination
+|       |-- Pagination/                  # Template pagination
 |-- public/
 |   |-- index.php                        # Entry point aplikasi (document root)
-|   `-- assets/                          # Asset publik (CSS/JS/img/upload)
+|   |-- assets/                          # Asset publik (CSS/JS/img/upload)
 |-- tests/                               # Unit/feature tests
 |-- writable/                            # Cache, logs, session, uploads (harus writable)
 |-- .env                                 # Konfigurasi environment lokal (jangan di-commit)
 |-- composer.json
 |-- phpunit.xml.dist
 |-- spark                                # CLI CodeIgniter
-`-- README.md
+|-- README.md
 ```
 
 ## Prasyarat
