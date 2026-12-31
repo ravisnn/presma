@@ -1,5 +1,13 @@
+<?php
+$vars = get_defined_vars();
+$title = (string) ($vars['title'] ?? '');
+$preheader = (string) ($vars['preheader'] ?? '');
+$content = (string) ($vars['content'] ?? '');
+unset($vars);
+?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +15,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title><?= esc($title) ?></title>
 </head>
+
 <body style="margin:0; padding:0; background-color:#F8F9FA; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#5F6872; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
 
     <!-- Preheader: ini yang muncul sebagai snippet di inbox -->
-    <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent; mso-hide:all;">
+    <div class="preheader" style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">
         <?= esc($preheader) ?>
         <?= str_repeat('&nbsp;&zwnj;', 40) ?>
     </div>
@@ -55,4 +64,5 @@
     </table>
 
 </body>
+
 </html>

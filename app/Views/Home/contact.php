@@ -61,20 +61,29 @@ $activeNav = 'kontak';
     <?php include(APPPATH . 'Views/Layouts/footer.php'); ?>
 
     <script>
-        (function () {
+        (function() {
             var reveals = document.querySelectorAll('.pm-reveal');
             var observerType = window['IntersectionObserver'];
             if (!observerType ||
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                reveals.forEach(function (el) { el.classList.add('is-visible'); });
+                reveals.forEach(function(el) {
+                    el.classList.add('is-visible');
+                });
                 return;
             }
-            var io = new observerType(function (entries) {
-                entries.forEach(function (e) {
-                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+            var io = new observerType(function(entries) {
+                entries.forEach(function(e) {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('is-visible');
+                        io.unobserve(e.target);
+                    }
                 });
-            }, { threshold: 0.1 });
-            reveals.forEach(function (el) { io.observe(el); });
+            }, {
+                threshold: 0.1
+            });
+            reveals.forEach(function(el) {
+                io.observe(el);
+            });
         })();
     </script>
 </body>

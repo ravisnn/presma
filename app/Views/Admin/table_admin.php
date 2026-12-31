@@ -12,76 +12,76 @@ $pager = $pager ?? null;
 <?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body>
-<?php include(APPPATH . 'Views/Layouts/sidebar_admin.php'); ?>
+    <?php include(APPPATH . 'Views/Layouts/sidebar_admin.php'); ?>
 
-<div class="pm-app">
-    <?php include(APPPATH . 'Views/Layouts/topbar.php'); ?>
+    <div class="pm-app">
+        <?php include(APPPATH . 'Views/Layouts/topbar.php'); ?>
 
-    <!-- Toolbar -->
-    <div class="pm-toolbar">
-        <div>
-            <a href="<?php echo site_url('form_admin') ?>" class="pm-btn pm-btn--primary">
-                <i class="fa-solid fa-plus" aria-hidden="true"></i> Input Data
-            </a>
+        <!-- Toolbar -->
+        <div class="pm-toolbar">
+            <div>
+                <a href="<?php echo site_url('form_admin') ?>" class="pm-btn pm-btn--primary">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> Input Data
+                </a>
+            </div>
+
+            <form method="get" action="<?= base_url('/table_admin') ?>" class="pm-search pm-table-search" role="search">
+                <label class="pm-sr-only" for="keyword">Cari data</label>
+                <input class="pm-input" type="search" name="keyword" id="keyword"
+                    value="<?= esc($keyword) ?>" placeholder="Cari username, nama, NIM...">
+                <button type="submit" class="pm-btn pm-btn--primary">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i> Cari
+                </button>
+            </form>
         </div>
 
-        <form method="get" action="<?= base_url('/table_admin') ?>" class="pm-search pm-table-search" role="search">
-            <label class="pm-sr-only" for="keyword">Cari data</label>
-            <input class="pm-input" type="search" name="keyword" id="keyword"
-                value="<?= esc($keyword) ?>" placeholder="Cari username, nama, NIM...">
-            <button type="submit" class="pm-btn pm-btn--primary">
-                <i class="fas fa-magnifying-glass" aria-hidden="true"></i> Cari
-            </button>
-        </form>
-    </div>
-
-    <!-- Table Section -->
-    <div class="pm-table-wrap">
-        <table class="pm-table">
-            <caption class="pm-sr-only">Data akun pengguna</caption>
-            <thead>
-                <tr>
-                    <th scope="col">No</th>
-                    <th scope="col">Username</th>
-                    <th scope="col">Password</th>
-                    <th scope="col">Nama</th>
-                    <th scope="col">NIM</th>
-                    <th scope="col">Program Studi</th>
-                    <th scope="col">Kampus</th>
-                    <th scope="col">Email</th>
-                    <th scope="col">Nomor Telepon</th>
-                    <th scope="col">Role</th>
-                    <th scope="col">Sertifikat</th>
-                    <th scope="col">Aksi</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <?php $i = ($currentPage - 1) * $perPage + 1;
-                foreach ($admins as $admin): ?>
+        <!-- Table Section -->
+        <div class="pm-table-wrap">
+            <table class="pm-table">
+                <caption class="pm-sr-only">Data akun pengguna</caption>
+                <thead>
                     <tr>
-                        <td><strong><?= $i++ ?></strong></td>
-                        <td><?= esc($admin['username']) ?></td>
-                        <td><?= esc($admin['password']) ?></td>
-                        <td><?= esc($admin['nama']) ?></td>
-                        <td><?= esc($admin['nim']) ?></td>
-                        <td><?= esc($admin['prodi']) ?></td>
-                        <td><?= esc($admin['kampus']) ?></td>
-                        <td><?= esc($admin['email']) ?></td>
-                        <td><?= esc($admin['telp']) ?></td>
-                        <td>
-                            <span class="pm-badge <?= $admin['role'] === 'Admin' ? 'pm-badge--amber' : 'pm-badge--blue' ?>">
-                                <?= esc($admin['role']) ?>
-                            </span>
-                        </td>
-                        <td><?= esc($admin['sertifikat']) ?></td>
-                        <td style="white-space:nowrap">
-                            <!-- Edit Modal toggle -->
-                            <button data-modal-target="crud-modal<?= $admin['id'] ?>"
-                                data-modal-toggle="crud-modal<?= $admin['id'] ?>"
-                                class="pm-btn pm-btn--outline edit-btn" type="button">
-                                <i class="fas fa-pencil-alt" aria-hidden="true"></i> Edit
-                            </button>
+                        <th scope="col">No</th>
+                        <th scope="col">Username</th>
+                        <th scope="col">Password</th>
+                        <th scope="col">Nama</th>
+                        <th scope="col">NIM</th>
+                        <th scope="col">Program Studi</th>
+                        <th scope="col">Kampus</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Nomor Telepon</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Sertifikat</th>
+                        <th scope="col">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <?php $i = ($currentPage - 1) * $perPage + 1;
+                    foreach ($admins as $admin): ?>
+                        <tr>
+                            <td><strong><?= $i++ ?></strong></td>
+                            <td><?= esc($admin['username']) ?></td>
+                            <td><?= esc($admin['password']) ?></td>
+                            <td><?= esc($admin['nama']) ?></td>
+                            <td><?= esc($admin['nim']) ?></td>
+                            <td><?= esc($admin['prodi']) ?></td>
+                            <td><?= esc($admin['kampus']) ?></td>
+                            <td><?= esc($admin['email']) ?></td>
+                            <td><?= esc($admin['telp']) ?></td>
+                            <td>
+                                <span class="pm-badge <?= $admin['role'] === 'Admin' ? 'pm-badge--amber' : 'pm-badge--blue' ?>">
+                                    <?= esc($admin['role']) ?>
+                                </span>
+                            </td>
+                            <td><?= esc($admin['sertifikat']) ?></td>
+                            <td style="white-space:nowrap">
+                                <!-- Edit Modal toggle -->
+                                <button data-modal-target="crud-modal<?= $admin['id'] ?>"
+                                    data-modal-toggle="crud-modal<?= $admin['id'] ?>"
+                                    class="pm-btn pm-btn--outline edit-btn" type="button">
+                                    <i class="fas fa-pencil-alt" aria-hidden="true"></i> Edit
+                                </button>
 
                                 <!-- Edit Modal -->
                                 <div id="crud-modal<?= $admin['id'] ?>" tabindex="-1" aria-hidden="true"
@@ -180,11 +180,11 @@ $pager = $pager ?? null;
                                                     </div>
                                                     <div class="col-span-2">
                                                         <label for="role" class="pm-label">Role <span class="pm-required" aria-label="Wajib diisi">*</span></label>
-                                                            <select name="role" id="role"
-                                                                class="pm-input">
-                                                                <option value="Admin" <?= old('role', $admin['role']) == 'Admin' ? 'selected' : '' ?>>Admin</option>
-                                                                <option value="Mahasiswa" <?= old('role', $admin['role']) == 'Mahasiswa' ? 'selected' : '' ?>>Mahasiswa</option>
-                                                            </select>
+                                                        <select name="role" id="role"
+                                                            class="pm-input">
+                                                            <option value="Admin" <?= old('role', $admin['role']) == 'Admin' ? 'selected' : '' ?>>Admin</option>
+                                                            <option value="Mahasiswa" <?= old('role', $admin['role']) == 'Mahasiswa' ? 'selected' : '' ?>>Mahasiswa</option>
+                                                        </select>
                                                         <?php if (isset(session('errors')['role'])): ?>
                                                             <span class="pm-error"><?= session('errors')['role'] ?></span>
                                                         <?php endif; ?>
@@ -348,90 +348,90 @@ $pager = $pager ?? null;
             <?php endif ?>
         </div>
         <!-- End Pagination Links -->
-</div>
+    </div>
 
-<!-- JavaScript -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
 
-<!-- Sweetalert JS-->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Sweetalert JS-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<!-- Delete JS -->
-<script>
-    function confirmDelete(id) {
-        Swal.fire({
-            title: 'Apa Anda Yakin ingin menghapus data?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#DC3545',
-            cancelButtonColor: '#6C757D',
-            confirmButtonText: 'Hapus',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                handleDelete(id);
-            }
-        });
-    }
+    <!-- Delete JS -->
+    <script>
+        function confirmDelete(id) {
+            Swal.fire({
+                title: 'Apa Anda Yakin ingin menghapus data?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#DC3545',
+                cancelButtonColor: '#6C757D',
+                confirmButtonText: 'Hapus',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    handleDelete(id);
+                }
+            });
+        }
 
-    function handleDelete(id) {
-        fetch('<?php echo base_url("delete_admin"); ?>', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: 'id=' + encodeURIComponent(id)
-        }).then(response => {
-            if (response.ok) {
-                Swal.fire(
-                    'Deleted!',
-                    'Data admin berhasil dihapus',
-                    'success'
-                ).then(() => {
-                    location.reload();
+        function handleDelete(id) {
+            fetch('<?php echo base_url("delete_admin"); ?>', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'id=' + encodeURIComponent(id)
+            }).then(response => {
+                if (response.ok) {
+                    Swal.fire(
+                        'Deleted!',
+                        'Data admin berhasil dihapus',
+                        'success'
+                    ).then(() => {
+                        location.reload();
+                    });
+                } else {
+                    Swal.fire(
+                        'Error!',
+                        'Gagal menghapus data.',
+                        'error'
+                    );
+                }
+            });
+        }
+    </script>
+    <!-- End Delete JS -->
+
+
+    <!-- Update JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            <?php if (session()->getFlashdata('success')): ?>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: '<?= session()->getFlashdata('success') ?>',
                 });
-            } else {
-                Swal.fire(
-                    'Error!',
-                    'Gagal menghapus data.',
-                    'error'
-                );
-            }
+            <?php endif; ?>
+
+            <?php if (session()->getFlashdata('errors')): ?>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    html: '<ul><?php foreach (session()->getFlashdata('errors') as $error): ?><li><?= $error ?></li><?php endforeach; ?></ul>',
+                });
+            <?php endif; ?>
+
+            <?php if (session()->getFlashdata('error')): ?>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: '<?= session()->getFlashdata('error') ?>',
+                });
+            <?php endif; ?>
         });
-    }
-</script>
-<!-- End Delete JS -->
-
-
-<!-- Update JS -->
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        <?php if (session()->getFlashdata('success')): ?>
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil',
-                text: '<?= session()->getFlashdata('success') ?>',
-            });
-        <?php endif; ?>
-
-        <?php if (session()->getFlashdata('errors')): ?>
-            Swal.fire({
-                icon: 'error',
-                title: 'Error',
-                html: '<ul><?php foreach (session()->getFlashdata('errors') as $error): ?><li><?= $error ?></li><?php endforeach; ?></ul>',
-            });
-        <?php endif; ?>
-
-        <?php if (session()->getFlashdata('error')): ?>
-            Swal.fire({
-                icon: 'error',
-                title: 'Error',
-                text: '<?= session()->getFlashdata('error') ?>',
-            });
-        <?php endif; ?>
-    });
-</script>
-<!-- End Update JS -->
+    </script>
+    <!-- End Update JS -->
 </body>
 
 </html>

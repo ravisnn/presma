@@ -55,9 +55,9 @@ $pageSub = $pageSub ?? '';
 <!-- End Sidebar -->
 
 <script>
-    (function () {
-        document.querySelectorAll('[data-collapse]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
+    (function() {
+        document.querySelectorAll('[data-collapse]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
                 var target = document.getElementById(btn.getAttribute('data-collapse'));
                 if (!target) return;
                 var open = target.classList.toggle('is-open');

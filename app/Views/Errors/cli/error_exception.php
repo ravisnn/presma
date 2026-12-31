@@ -2,6 +2,18 @@
 
 use CodeIgniter\CLI\CLI;
 
+$vars = get_defined_vars();
+$exception = $vars['exception'] ?? null;
+$message = (string) ($vars['message'] ?? '');
+unset($vars);
+
+if (! $exception instanceof Throwable) {
+    CLI::error('Exception unavailable.');
+    CLI::newLine();
+
+    return;
+}
+
 // The main Exception
 CLI::newLine();
 CLI::write('[' . get_class($exception) . ']', 'light_gray', 'red');

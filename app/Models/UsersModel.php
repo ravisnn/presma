@@ -14,26 +14,27 @@ class UsersModel extends Model
     protected $updatedField = 'updated_at';
     protected $dateFormat = 'datetime';
 
-    public function getUserByUsername($username)
+    public function getUserByUsername(string $username): array|object|null
     {
         return $this->where('username', $username)->first();
     }
-    public function deleteAdmin($id)
+
+    public function deleteAdmin(int|string $id): bool
     {
-        return $this->delete($id); // Menggunakan fungsi delete bawaan CodeIgniter
+        return (bool) $this->delete($id); // Menggunakan fungsi delete bawaan CodeIgniter
     }
 
-    public function editAdmin($id, $data)
+    public function editAdmin(int|string $id, array $data): bool
     {
         // Jalankan query update
         $result = $this->db->table($this->table)
             ->where('id', $id)
             ->update($data);
 
-        return $result;
+        return (bool) $result;
     }
 
-    public function resetPassword($id, $newPassword)
+    public function resetPassword(int|string $id, string $newPassword): bool
     {
         // Menyiapkan data untuk memperbarui password
         $data = [
@@ -42,6 +43,6 @@ class UsersModel extends Model
         ];
 
         // Memperbarui password dengan mencocokkan user ID
-        return $this->update($id, $data);
+        return (bool) $this->update($id, $data);
     }
 }

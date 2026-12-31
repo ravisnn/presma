@@ -1,3 +1,9 @@
+<?php
+$vars = get_defined_vars();
+$nama = (string) ($vars['nama'] ?? '');
+$resetUrl = (string) ($vars['resetUrl'] ?? '');
+unset($vars);
+?>
 <h1 style="margin:0 0 16px 0; font-size:22px; font-weight:600; color:#343A40;">Atur Ulang Kata Sandi</h1>
 
 <p style="margin:0 0 16px 0;">Halo <strong><?= esc($nama) ?></strong>,</p>

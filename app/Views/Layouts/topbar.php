@@ -44,7 +44,7 @@ $userRole = $user['role'] ?? '';
 <!-- End Topbar -->
 
 <script>
-    (function () {
+    (function() {
         var side = document.getElementById('pmSidebar');
         var toggle = document.getElementById('pmSideToggle');
         var collapse = document.getElementById('pmSideCollapse');
@@ -58,12 +58,14 @@ $userRole = $user['role'] ?? '';
         }
 
         if (toggle) {
-            toggle.addEventListener('click', function () {
+            toggle.addEventListener('click', function() {
                 setMobileOpen(!side.classList.contains('is-open'));
             });
         }
         if (backdrop) {
-            backdrop.addEventListener('click', function () { setMobileOpen(false); });
+            backdrop.addEventListener('click', function() {
+                setMobileOpen(false);
+            });
         }
 
         function setCollapsed(collapsed) {
@@ -74,19 +76,23 @@ $userRole = $user['role'] ?? '';
                 var icon = collapse.querySelector('i');
                 if (icon) icon.className = collapsed ? 'fas fa-angles-right' : 'fas fa-angles-left';
             }
-            try { window.localStorage.setItem('pmSidebarCollapsed', collapsed ? '1' : '0'); } catch (error) {}
+            try {
+                window.localStorage.setItem('pmSidebarCollapsed', collapsed ? '1' : '0');
+            } catch (error) {}
         }
 
         if (collapse) {
             var savedCollapsed = false;
-            try { savedCollapsed = window.localStorage.getItem('pmSidebarCollapsed') === '1'; } catch (error) {}
+            try {
+                savedCollapsed = window.localStorage.getItem('pmSidebarCollapsed') === '1';
+            } catch (error) {}
             setCollapsed(savedCollapsed);
-            collapse.addEventListener('click', function () {
+            collapse.addEventListener('click', function() {
                 setCollapsed(!document.body.classList.contains('pm-sidebar-collapsed'));
             });
         }
 
-        window.addEventListener('resize', function () {
+        window.addEventListener('resize', function() {
             if (window.innerWidth >= 640) setMobileOpen(false);
         });
 
@@ -94,18 +100,18 @@ $userRole = $user['role'] ?? '';
         var menu = document.getElementById('pmAvatarMenu');
         if (!btn || !menu) return;
 
-        btn.addEventListener('click', function (e) {
+        btn.addEventListener('click', function(e) {
             e.stopPropagation();
             var open = menu.classList.toggle('is-open');
             btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
-        document.addEventListener('click', function (e) {
+        document.addEventListener('click', function(e) {
             if (!menu.contains(e.target) && e.target !== btn) {
                 menu.classList.remove('is-open');
                 btn.setAttribute('aria-expanded', 'false');
             }
         });
-        document.addEventListener('keydown', function (e) {
+        document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 menu.classList.remove('is-open');
                 btn.setAttribute('aria-expanded', 'false');

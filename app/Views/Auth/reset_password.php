@@ -68,12 +68,12 @@ $token = isset($token) && is_string($token) ? $token : '';
     </div>
 
     <script>
-        (function () {
+        (function() {
             var btn = document.getElementById('togglePassword');
             var field = document.getElementById('password');
             var icon = document.getElementById('eyeIcon');
             if (!btn || !field || !icon) return;
-            btn.addEventListener('click', function () {
+            btn.addEventListener('click', function() {
                 var show = field.type === 'password';
                 field.type = show ? 'text' : 'password';
                 icon.className = show ? 'fas fa-eye' : 'fas fa-eye-slash';

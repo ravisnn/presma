@@ -62,16 +62,16 @@ $dashboardUrl = session()->get('role') === 'Admin'
 <!-- End Navbar -->
 
 <script>
-    (function () {
+    (function() {
         var nav = document.getElementById('pmNav');
         var toggle = document.getElementById('pmNavToggle');
         var drawer = document.getElementById('pmNavDrawer');
 
         if (nav) {
-            var syncActiveLink = function () {
+            var syncActiveLink = function() {
                 var activeKey = nav.getAttribute('data-default-active');
 
-                nav.querySelectorAll('[data-nav-key]').forEach(function (link) {
+                nav.querySelectorAll('[data-nav-key]').forEach(function(link) {
                     var active = link.getAttribute('data-nav-key') === activeKey;
                     link.classList.toggle('active', active);
                     link.classList.toggle('is-active', active);
@@ -89,17 +89,19 @@ $dashboardUrl = session()->get('role') === 'Admin'
         }
 
         if (toggle && drawer) {
-            toggle.addEventListener('click', function () {
+            toggle.addEventListener('click', function() {
                 var open = drawer.classList.toggle('is-open');
                 toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
             });
         }
 
-        var onScroll = function () {
+        var onScroll = function() {
             if (!nav) return;
             nav.classList.toggle('is-scrolled', window.scrollY > 8);
         };
-        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('scroll', onScroll, {
+            passive: true
+        });
         onScroll();
     })();
 </script>

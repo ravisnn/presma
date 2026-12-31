@@ -19,7 +19,7 @@ class PrestasiModel extends Model
 
     protected $useTimestamps = false;
 
-    public function editData($id, $nama, $nim, $prodi, $kampus, $prestasi, $kegiatan, $tahun, $kategori, $tingkat, $judul, $isi, $gambar)
+    public function editData(int|string $id, mixed $nama, mixed $nim, mixed $prodi, mixed $kampus, mixed $prestasi, mixed $kegiatan, mixed $tahun, mixed $kategori, mixed $tingkat, mixed $judul, mixed $isi, mixed $gambar): bool
     {
         // Lakukan update data berdasarkan ID
         $data = [
@@ -42,11 +42,11 @@ class PrestasiModel extends Model
             ->where('id', $id)
             ->update($data);
 
-        return $result;
+        return (bool) $result;
     }
-    public function deletePrestasi($id)
+
+    public function deletePrestasi(int|string $id): bool
     {
-        return $this->delete($id);
+        return (bool) $this->delete($id);
     }
 }
-

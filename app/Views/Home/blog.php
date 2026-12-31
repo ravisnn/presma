@@ -1,4 +1,5 @@
-<?php $pageTitle = 'Presma UBSI - ' . ($prestasi['judul'] ?? 'Artikel'); $activeNav = 'prestasi'; ?>
+<?php $pageTitle = 'Presma UBSI - ' . ($prestasi['judul'] ?? 'Artikel');
+$activeNav = 'prestasi'; ?>
 <?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body class="pm-page">
@@ -77,8 +78,8 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
     <script>
-        (function () {
-            document.querySelectorAll('.pm-reveal').forEach(function (el) {
+        (function() {
+            document.querySelectorAll('.pm-reveal').forEach(function(el) {
                 el.classList.add('is-visible');
             });
         })();

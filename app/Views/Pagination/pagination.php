@@ -1,4 +1,5 @@
 <?php
+
 /** @var \CodeIgniter\Pager\PagerRenderer $pager */
 if (!isset($pager) || !($pager instanceof \CodeIgniter\Pager\PagerRenderer)) {
     return;

@@ -1,4 +1,6 @@
-<?php $pageTitle = 'Presma UBSI - Form Admin'; $activeSide = 'form_admin'; $pageSub = 'Input akun pengguna baru'; ?>
+<?php $pageTitle = 'Presma UBSI - Form Admin';
+$activeSide = 'form_admin';
+$pageSub = 'Input akun pengguna baru'; ?>
 <?php include(APPPATH . 'Views/Layouts/head.php'); ?>
 
 <body>
@@ -210,7 +212,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        document.querySelectorAll('.pm-reveal').forEach(function (el) {
+        document.querySelectorAll('.pm-reveal').forEach(function(el) {
             el.classList.add('is-visible');
         });
 
